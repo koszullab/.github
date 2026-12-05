@@ -11,14 +11,14 @@ prompt as the first message. Every session reads the plan itself, from `koszulla
 |---|---|---|---|
 | 1 | chromokit: report kit and template | js2264/chromokit, koszullab/metaTOR, koszullab/hicstuff, koszullab/instaGRAAL, js2264/metacooler | now |
 | 2 | metacooler | js2264/metacooler, js2264/chromokit (also pushed to), koszullab/hicstuff, koszullab/metaTOR | chromokit's release is tagged |
-| 3 | hicstuff | koszullab/hicstuff, js2264/chromokit, js2264/metacooler | session 2's chromokit fixes, if any, are released |
-| 4 | metaTOR | koszullab/metaTOR, js2264/chromokit, js2264/metacooler | as 3 |
-| 5 | instaGRAAL | koszullab/instaGRAAL, js2264/chromokit | as 3, and instaGRAAL's #53 and #54 merged |
-| 6 | chromosight | koszullab/chromosight, js2264/chromokit | as 3 |
-| 7 | tinymapper | js2264/tinyMapper, js2264/chromokit, koszullab/hicstuff | as 3 |
+| 3 | hicstuff | koszullab/hicstuff, js2264/chromokit, js2264/metacooler | session 2's chromokit fixes, if any, are released. **Done on 1 December** (#141; 4.1.0 released) |
+| 4 | metaTOR | koszullab/metaTOR, js2264/chromokit, js2264/metacooler | as 3. **Done on 1 December** (#106, #108; 2.0.0 not cut) |
+| 5 | instaGRAAL | koszullab/instaGRAAL, js2264/chromokit | chromokit v0.2.2 is tagged, and instaGRAAL's #53 and #54 merged (they have) |
+| 6 | chromosight | koszullab/chromosight, js2264/chromokit | chromokit v0.2.2 is tagged |
+| 7 | tinymapper | js2264/tinyMapper, js2264/chromokit, koszullab/hicstuff | chromokit v0.2.2 is tagged |
 | 8 | chromosomix | js2264/chromosomix | now: it does not use the template |
 
-Sessions 3 to 7 can run side by side. hicstuff's and metaTOR's pull requests merge after metacooler's.
+Sessions 5 to 7 can run side by side. hicstuff's and metaTOR's pull requests merge after metacooler's.
 Each session ends with a draft pull request; you review it, squash-merge it, then release
 (`bump-my-version`, then the tag) and do the manual steps its description lists.
 

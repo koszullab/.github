@@ -227,7 +227,9 @@ exclude = ["/.github", "/uv.lock", "/.pre-commit-config.yaml", "/Makefile",
   follows it.
 - **Logging:** `logging.getLogger("<package>")`, never `print` for diagnostics. Only the command line
   configures handlers.
-- **pre-commit.** Reference: metacooler's list.
+- **pre-commit.** Reference: chromokit's template. ruff is the ruff of `uv.lock`, run through
+  `uv run --locked`: there is no second version to keep equal to it, so a Dependabot bump of ruff needs
+  no other edit.
 
   ```yaml
   repos:
@@ -243,12 +245,21 @@ exclude = ["/.github", "/uv.lock", "/.pre-commit-config.yaml", "/Makefile",
         - id: debug-statements
         - id: check-added-large-files
           args: [--maxkb=5000]
-    - repo: https://github.com/astral-sh/ruff-pre-commit
-      rev: vX.Y.Z          # the ruff of uv.lock: CI fails when they differ
+    # astral-sh/ruff-pre-commit's two hooks, on the files they take, run by uv
+    - repo: local
       hooks:
         - id: ruff-check
-          args: [--fix]
+          name: ruff check
+          entry: uv run --locked ruff check --force-exclude --fix
+          language: system
+          types_or: [python, pyi, jupyter]
+          require_serial: true
         - id: ruff-format
+          name: ruff format
+          entry: uv run --locked ruff format --force-exclude
+          language: system
+          types_or: [python, pyi, jupyter, markdown]
+          require_serial: true
   ```
 
 - **`.editorconfig`:**
@@ -264,12 +275,12 @@ exclude = ["/.github", "/uv.lock", "/.pre-commit-config.yaml", "/Makefile",
 References: metaTOR's `ci.yml` (lint, test), metacooler's `dependency-bounds` job, and hicstuff's
 `pip-only` and `wheels` jobs and `retry-jobs-without-runner.yml`.
 
-`ci.yml` runs on a push to the default branch, on every pull request, by hand, every week, and from
-`release.yml` (`workflow_call`).
+`ci.yml` runs on a push to the default branch, on every pull request, by hand and every week.
+`release.yml` does not run it again on a tag (§ 14).
 
 | Job | What it does |
 |---|---|
-| `lint` | `uv lock --check`; `uv run --locked ruff check .`; `uv run --locked ruff format --check .`; ty (§ 5); checks that pre-commit's ruff `rev` is the locked ruff; zizmor on the workflows |
+| `lint` | `uv lock --check`; `uv run --locked ruff check .`; `uv run --locked ruff format --check .`; ty (§ 5); zizmor on the workflows |
 | `test` | `uv sync --locked`; `<command> --version`; pytest. Every supported Python on `ubuntu-latest`, and the newest on `macos-latest`. The next Python is allowed to fail (`continue-on-error`), building from source what has no wheel yet. Coverage is uploaded from one leg only: the newest Python, on Linux |
 | `bounds` | Ignores `uv.lock` and re-resolves twice: `UV_RESOLUTION=lowest-direct` on the oldest supported Python, then `highest` on the newest. Then `uv sync` and `pytest --no-cov`. Every uv command of the job sees `UV_RESOLUTION` (metacooler's comment explains why) |
 | `install` | Builds the wheel and installs it in a fresh environment, as a user would, then runs `<command> --version`, `--help` and a short real run. A package that needs nothing outside PyPI runs it with an empty `PATH`. Runs on Linux (x86-64, arm64) and macOS (arm64, x86-64), on the oldest and newest Python |
@@ -622,7 +633,11 @@ Reference: metaTOR's `release.yml`.
   - metaTOR and metacooler bump their version module instead of the first two entries.
 - **`release.yml`** runs on a `v*` tag. It can also be run by hand on an existing tag, to rebuild without
   publishing again.
-  1. **Test:** run `ci.yml` on the tagged commit.
+  1. **No CI run.** A release is cut from an up-to-date default branch with green CI, and the tagged tree
+     differs from it by the version alone, so `release.yml` does not run `ci.yml` again. CI's macOS jobs
+     wait for macOS runners, which an organization may not get for hours: a job that gets none is
+     cancelled, and a release that waited for CI stopped with it and could not be re-run, as a re-run uses
+     the `release.yml` of the tagged commit (hicstuff 4.1.0, 1 December 2026).
   2. **Build and verify:**
      - `uv build` and `twine check`;
      - the tag is `v` followed by the built wheel's version, the `Version:` of its `METADATA`, which holds

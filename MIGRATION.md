@@ -34,23 +34,28 @@ to 4, its log and report items (R-1 to R-8), and its cross-repository jobs (X-1,
 too, before them, holding the report kit (R-0) and the template (2.T). The phases list what goes in each
 pull request; "Order" says how the pull requests land.
 
-## Status, 26 November 2026
+## Status, 5 December 2026
 
-Checked against the repositories' heads. The checkboxes below follow it. The settings items (0.2, 0.3) and
-what only the maintainer can do (releases, PyPI, bioconda, Zenodo) don't show in a checkout, and are left
-as they were.
+Checked on 5 December against the repositories' heads, tags and branches, PyPI, ghcr.io and bioconda's
+repodata. The checkboxes below follow it. **Not checked:** CI on hicstuff's and metaTOR's heads and their
+open pull requests (no GitHub API access to them), the two private repositories (chromosomix and
+tinymapper) since 25 November, the settings items (0.2, 0.3), Zenodo, and what only the maintainer can
+see. Those are left as they were.
 
 | Step | State |
 |---|---|
 | `.github` repositories (0.1) | Done |
-| chromokit: the report kit (R-0) and the template (2.T) | Done: v0.2.0, then v0.2.1 with the fixes that metacooler's pull request found (#2) |
-| metacooler (MC-1 to MC-6, R-1, R-4, X-1) | Pull request #35 merged into `devel` (`79f75e4`), then chromokit 0.2.1 taken (`f50bd8b`). **0.5.0 is not released**, and MC-5's Zenodo step is open |
-| instaGRAAL | #53 and #54 merged. Its pull request has not started |
-| hicstuff, metaTOR, chromosight, tinymapper, chromosomix | Not started: each default branch is still at the commit this plan was written from |
-| 1.1 metacooler on bioconda | A recipe exists in js2264's fork (0.2.0 added on 17 November, 0.4.0 on 26 November); not confirmed in bioconda itself |
+| chromokit: the report kit (R-0) and the template (2.T) | v0.2.0 and v0.2.1 (26 November). **v0.2.2** is on the branch `js/chromokit-v0.2.2`, not yet merged or tagged: the template's release stops running CI on the tag, and its pre-commit runs the locked ruff instead of pinning one (2.T, X-7) |
+| metacooler (MC-1 to MC-6, R-1, R-4, X-1) | Done and released: **0.5.0** (30 November) and **0.5.1** (1 December, #42), on PyPI and GitHub. Open: MC-5's Zenodo step |
+| hicstuff (HS-1 to HS-6, R-1, R-3, X-2) | Pull request #141 merged on 1 December, with `hicstuff report` (R-3) and X-2's weekly leg. **4.1.0 released** on PyPI and ghcr.io (the GitHub release was not checked), after #143 took CI off its `release.yml`. Open: the old trusted publisher, the `buildcache` tag, the Zenodo DOI, bioconda |
+| metaTOR (MT-1 to MT-5, R-1, R-2, X-2) | Pull request #106 merged on 1 December, then #108 (`metacooler>=0.5.1`). **2.0.0 is not cut** (the latest tag, and PyPI, are at 1.4.0). Its `release.yml` still waited for CI on the tag: fixed on the branch `js/release-without-ci-on-tag`, not yet merged. Open: MT-7, and 2.0.0's decision on the single commands' logs |
+| instaGRAAL | #53 and #54 merged (26 November). Its pull request has not started, and 0.3.0 is not released (the latest tag, and PyPI, are at 0.2.0) |
+| chromosight, tinymapper, chromosomix | Not started |
+| 1.1 metacooler on bioconda | Done: bioconda has 0.4.0 and 0.5.1. hicstuff 4.x and metaTOR 2.0 are not there yet (3.3.0 and 1.3.10 are the latest) |
 
-**Next:** sessions 3 to 8 of `SESSION_PROMPTS.md` can all start, hicstuff and metaTOR (3 and 4) first.
-Release metacooler 0.5.0 before hicstuff and metaTOR.
+**Next:** sessions 5 to 8 of `SESSION_PROMPTS.md` can all start. Merge and tag chromokit v0.2.2 first, so
+that sessions 5 to 7 apply it; session 8 does not use the template. Then X-7 brings the three migrated
+repositories to it.
 
 ## Ground rules
 
@@ -83,8 +88,8 @@ Later  the end-to-end dataset (X-4), versioned documentation (X-5), benchmarks (
 
 | Repository | Its pull request holds | Lands after | Release |
 |---|---|---|---|
-| metacooler | MC-1 to MC-6, R-1, R-4, X-1 | the kit and the template | 0.4.0 → **0.5.0** |
-| hicstuff | HS-1 to HS-6, R-1, R-3, X-2 | metacooler's pull request | 4.0.0 → **4.1.0** |
+| metacooler | MC-1 to MC-6, R-1, R-4, X-1 | the kit and the template | 0.4.0 → **0.5.0**, released; then 0.5.1 |
+| hicstuff | HS-1 to HS-6, R-1, R-3, X-2 | metacooler's pull request | 4.0.0 → **4.1.0**, released |
 | metaTOR | MT-1 to MT-5, R-1, R-2, X-2 | metacooler's pull request | 1.4.0 → **2.0.0**, with its own 2.0 changes |
 | instaGRAAL | IG-1 to IG-5, R-1, R-5 | #53 and #54 | 0.2.0 → **0.3.0**, with #49's and #53's changes |
 | chromosight | CS-1 to CS-7, R-1, R-6 | the kit and the template | 1.6.3 → **1.7.0** |
@@ -177,26 +182,23 @@ Each pull request is made in a session of its own, in the same steps. chromosomi
   - private vulnerability reporting, Dependabot alerts and security updates;
   - CodeQL default setup;
   - the Pages source;
-  - the `pypi` environment, and the trusted publishers registered on PyPI.
+  - the `pypi` environment, and the trusted publishers registered on PyPI;
+  - koszullab's macOS runners: on 1 December none came for hours for hicstuff's `macos-latest` jobs
+    (HS-4). Check why (the organization's plan, a concurrency cap) and whether a job that waits is
+    cancelled by a limit of its own.
 - [ ] **0.3 Make `CODECOV_TOKEN` an organisation secret on koszullab**, shared with its four
   repositories, and delete the repository copies. S, no.
 
 ## Phase 1: fixes that do not wait for the conventions
 
-- [ ] **1.1 Get metacooler onto bioconda.** M, conda.
-  - Check first: anaconda.org could not be reached from where this plan was written. metacooler's docs
-    give no conda install, and metaTOR's `pyproject.toml` says to "submit its recipe if it is not" there.
-  - **26 November:** js2264's fork of bioconda-recipes has a `recipes/metacooler` (`noarch: python`): 0.2.0
-    on the branch `js/update-metacooler` (17 November), 0.4.0 on `js/metacooler-0.4.0`. Whether either
-    merged into bioconda is not known: anaconda.org is still unreachable from a session. On that branch,
-    hicstuff's recipe is 3.3.0 and metaTOR's 1.3.10.
-  - Until it is there, the conda packages of hicstuff 4.0.0, already on PyPI, and of metaTOR 2.0 cannot
-    be built: both require `metacooler>=0.4.0`.
-  - Recipe: start from `grayskull pypi metacooler`, `noarch: python`. The run dependencies are those of
-    `pyproject.toml`: cooler, h5py, numpy, pandas, rich-click, rich, pyfaidx, matplotlib, scipy, click,
-    pyyaml, pyarrow. Tests: `metacooler --help` and the import.
-  - Then hicstuff's recipe for 4.0.0: add metacooler, pybwa (check that conda has it) and `pysam>=0.23`.
-  - Then metaTOR's for 2.0 (MT-7).
+- [x] **1.1 Get metacooler onto bioconda.** M, conda. **Done:** bioconda's repodata has `metacooler` 0.4.0
+  (built on 26 November) and 0.5.1 (2 December).
+  - Recipe: `noarch: python`. The run dependencies are those of `pyproject.toml`: cooler, h5py, numpy,
+    pandas, rich-click, rich, pyfaidx, matplotlib, scipy, click, pyyaml, pyarrow. Tests: `metacooler --help`
+    and the import.
+  - **Still to do:** hicstuff's recipe. Bioconda has 3.3.0, and 4.0.0 and 4.1.0 are on PyPI: add metacooler,
+    pybwa (check that conda has it) and `pysam>=0.23`, and bring the other dependencies to
+    `pyproject.toml`'s. Then metaTOR's for 2.0 (MT-7).
 - [x] **1.2 instaGRAAL's image tags: done in #54.**
   - A release now pushes `X.Y.Z-cuda<cuda>` and `latest-cuda<cuda>`, and `latest` from the CUDA 11.8.0
     build.
@@ -219,19 +221,21 @@ Each pull request is made in a session of its own, in the same steps. chromosomi
 
 ## Phase 2: metacooler, hicstuff and metaTOR
 
-### metacooler, next release 0.5.0
+### metacooler, released as 0.5.0 and 0.5.1
 
 Pull request #35 merged into `devel` on 26 November (`79f75e4`), followed by two commits taking chromokit
 0.2.1 (`9408641`, `f50bd8b`). Checked against `devel`: every item below is in it, except what MC-5 says.
-The repository is `js2264/metacooler`. **0.5.0 is not released:** `current_version` is still 0.4.0, and
-the latest tag is `v0.4.0`.
+The repository is `js2264/metacooler`. **Released:** 0.5.0 on 30 November, and 0.5.1 on 1 December (a map
+updated in place stops growing, #42), on PyPI and GitHub. CI on 0.5.1's tag passed, macOS and the two
+downstream legs (X-1) included. `devel` has had no open pull request since.
 
 - [x] **MC-1 CI.** M, no.
   - **`lint`** job, as metaTOR's:
     - `uv lock --check`;
     - the locked ruff (`check`, `format --check`);
     - `ty check src tests`, required from the start if it passes (pre-commit already runs it);
-    - the ruff-pin check (B.1);
+    - the ruff-pin check (B.1: replaced by a pre-commit hook that runs the locked ruff, in chromokit
+      0.2.2, X-7);
     - zizmor.
   - **`test`:**
     - drop the `setup-python` step (setup-uv installs Python);
@@ -279,14 +283,15 @@ the latest tag is `v0.4.0`.
   - **New pages:**
     - `contributing.md`, from the README's *Releasing* section and the commands in CLAUDE.md;
     - `citation.md`, citing the software until there is a paper.
-- [ ] **MC-5 Changelog, citation and release.** S, no. Merged in #35, except Zenodo's integration (a
-  setting, not checked) and the release itself.
+- [ ] **MC-5 Changelog, citation and release.** S, no. Merged in #35 and released (0.5.0, 0.5.1), except
+  Zenodo's integration (a setting, not checked).
   - **Changelog headings:**
     - each `## X.Y.Z - date` → `## [X.Y.Z] - date`; `## Unreleased` stays;
     - `## 0.1.0` → `## [0.1.0]`, deleting the `---` line above it;
     - bump-my-version's `replace` writes `## [{new_version}] - …` (conventions § 14).
   - **release.yml:**
-    - run CI on the tag (`uses: ./.github/workflows/ci.yml`);
+    - run CI on the tag (`uses: ./.github/workflows/ci.yml`), which chromokit 0.2.2 and § 14 no longer
+      do (X-7);
     - extract the notes with the shared extractor (B.2);
     - smoke-test the wheel;
     - check the sdist contract: `tar -tzf dist/*.tar.gz | grep -q '/tests/data/'`.
@@ -305,20 +310,28 @@ the latest tag is `v0.4.0`.
   - **Deduplicate as you merge:** Claude Code's docs advise keeping an instruction file under about 200
     lines.
 
-### hicstuff, next release 4.1.0
+### hicstuff, released as 4.1.0
 
-- [ ] **HS-1 CI.** S, no.
+Pull request #141 merged into `master` on 1 December (`995dd24`). It holds HS-1 to HS-6, and also R-3
+(`hicstuff report`) and X-2's weekly leg. 4.1.0 was released the same day, to PyPI and ghcr.io (`4.1.0`
+and `latest`). Its first attempt stalled for hours: `release.yml` ran CI on the tag, and none of
+koszullab's macOS runners came for the two `macos-latest` jobs, which were cancelled three times. #143
+(`d13a0f2`) took that run out of `release.yml`, and `v4.1.0` points at it, not at the version commit
+`e4ae0dd`. Conventions § 14 and chromokit 0.2.2 now say the same (X-7).
+
+
+- [x] **HS-1 CI.** S, no. Done in #141.
   - **`lint`:**
     - `uv run --locked ruff` instead of `uvx ruff`, which takes the newest ruff;
     - `uv lock --check`;
     - ty, advisory;
-    - the ruff-pin check;
+    - the ruff-pin check (replaced by chromokit 0.2.2's hook, X-7);
     - zizmor.
   - **`test`:** `uv sync --locked`. CI does not check the lock today.
   - **`bounds`:** metacooler's job, with a weekly schedule. It shows which of the unbounded
     dependencies (numpy, scipy, biopython, cooler, python-dateutil) need a floor.
   - **`concurrency`, `permissions`, `timeout-minutes`**, and `changelog.yml`.
-- [ ] **HS-2 Packaging.** M, soft.
+- [x] **HS-2 Packaging.** M, soft. Done in #141.
   - **Build backend:** setuptools → hatchling ≥ 1.27. The version stays in `pyproject.toml`, as the
     conventions say.
   - **bump-my-version:** the Dockerfile entry goes with HS-5; the other entries stay.
@@ -329,7 +342,7 @@ the latest tag is `v0.4.0`.
   - **sdist:** ship `test_data/` (19 MB, so packagers can run the tests), or leave it out with a
     comment.
   - **Snapshot (A):** the wheel should not change. Only `.py` files sit under `src/hicstuff`.
-- [ ] **HS-3 Tooling.** S, no.
+- [x] **HS-3 Tooling.** S, no. Done in #141.
   - pre-commit-hooks v5 → v6, with `check-json` and `check-added-large-files`;
   - ruff v0.11.8 → v0.17.5, the version in the lock;
   - `SIM` and `RUF` added to ruff's `select`;
@@ -337,15 +350,17 @@ the latest tag is `v0.4.0`.
   - `.python-version`, taken out of `.gitignore`;
   - optionally, `.codecov.yml` moved to `.github/codecov.yml`;
   - Codecov's `project` at 80 %, rather than `auto` with a 1 % threshold.
-- [ ] **HS-4 Release workflow.** M, no.
+- [x] **HS-4 Release workflow.** M, no. Done in #141 and #143, which removed the CI run on the tag.
+  Open, for the maintainer: remove the old `publish.yml` trusted publisher on PyPI.
   - `publish.yml` becomes `release.yml`, as metaTOR's.
-  - It gains a CI run on the tag, `twine check`, a wheel smoke test, and a GitHub release from the
-    changelog. v3.3.0 and v4.0.0 were released by hand.
+  - It gains `twine check`, a wheel smoke test, and a GitHub release from the changelog (and gained a CI
+    run on the tag in #141, which #143 removed). v3.3.0 and v4.0.0 were released by hand.
   - Publish with `pypa/gh-action-pypi-publish`, which uploads attestations. If `uv publish` now uploads
     them too, keep it.
   - PyPI's trusted publisher names the workflow file: register `release.yml` before deleting
     `publish.yml`.
-- [ ] **HS-5 Image.** S, docker.
+- [x] **HS-5 Image.** S, docker. Done in #141. Open, for the maintainer: the public `:buildcache` tag is
+  still on `ghcr.io/koszullab/hicstuff` (5 December): delete it.
   - Build it from the released wheel.
   - Pin `mambaorg/micromamba` to a version.
   - Tags and labels from metadata-action: `X.Y.Z` and `latest`, the scheme hicstuff already publishes.
@@ -353,7 +368,8 @@ the latest tag is `v0.4.0`.
   - Cache with `type=gha`, and delete the public `:buildcache` tag.
   - Smoke-test before pushing.
   - Build linux/arm64 too, if bioconda has the aligners for linux-aarch64 (check).
-- [ ] **HS-6 Documentation and metadata.** S, no.
+- [x] **HS-6 Documentation and metadata.** S, no. Done in #141. Open, for the maintainer: which of the
+  three DOIs is the Zenodo concept DOI, which `CITATION.cff` still waits for.
   - Changelog headings: `## 4.0.0 - 2026-11-23` becomes `## [4.0.0] - 2026-11-23`, with bump-my-version's
     `replace` to match; `## Unreleased` stays. *New* becomes *Added*.
   - `CITATION.cff`. First check which DOI is the concept DOI: the README badge says
@@ -367,27 +383,37 @@ the latest tag is `v0.4.0`.
 
 ### metaTOR, next release 2.0.0
 
-- [ ] **MT-1 Packaging.** S, soft.
+Pull request #106 merged into `master` on 1 December (`200439c`). It holds MT-1 to MT-5, R-2 and X-2's
+weekly leg. #108 followed (`metacooler>=0.5.1`, which stops a map updated in place from growing), then
+Dependabot's bumps. 2.0.0 is not cut: `current_version` is 1.4.0, and `## Unreleased` holds 2.0's
+changelog. #106's `release.yml` still ran CI on the tag, which can stall a release as it did hicstuff's
+4.1.0 (koszullab's macOS runners): the branch `js/release-without-ci-on-tag` takes that run out, and
+should merge before the tag.
+
+
+- [x] **MT-1 Packaging.** S, soft. Done in #106.
   - `license = "GPL-3.0-or-later"`, without the classifier.
   - `hatchling>=1.27`.
   - The `docs` extra becomes a dependency group, from which docs.yml builds alone (`--only-group docs`).
   - `[tool.uv] cache-keys` with `src/metator/version.py` (the module keeps its name).
   - `maintainers`.
   - The snapshot (A).
-- [ ] **MT-2 CI.** M, no.
+- [x] **MT-2 CI.** M, no. Done in #106.
   - `latest-dependencies` becomes `bounds`, with a `lowest-direct` leg on the oldest Python.
   - An `install` job with an empty `PATH`: the docs say metaTOR needs "nothing outside PyPI".
   - A `wheels` job, for pyhmmer, pyrodigal, igraph and pysam.
-  - `timeout-minutes`, `changelog.yml`, the ruff-pin check, zizmor.
+  - `timeout-minutes`, `changelog.yml`, the ruff-pin check (replaced by chromokit 0.2.2's hook, X-7),
+    zizmor.
   - Codecov's `project` at 80 %, rather than `auto` with a 1 % threshold.
-- [ ] **MT-3 Make ty required.** M, no. Fix what `ty check src` reports, then drop `continue-on-error`.
-- [ ] **MT-4 Release and image.** S, docker.
-  - Run CI on the tag; extract the notes with B.2.
+- [x] **MT-3 Make ty required.** M, no. Done in #106: `ty check src` has no `continue-on-error`.
+- [x] **MT-4 Release and image.** S, docker. Done in #106, except what the branch
+  `js/release-without-ci-on-tag` changes.
+  - Run CI on the tag (a stall risk, as hicstuff's 4.1.0 showed: now removed); extract the notes with B.2.
   - Image tags: add `X.Y.Z` beside the published `vX.Y.Z` and `latest`, and keep publishing `vX.Y.Z`.
   - linux/arm64, and `type=gha` caching.
   - Leave the old tags (`refs-tags-v1.3.7`, `py-3.11`) alone: deleting them breaks whoever pinned them.
-- [ ] **MT-5 Documentation and metadata.** S, no. The changelog's headings already follow the
-  conventions.
+- [x] **MT-5 Documentation and metadata.** S, no. Done in #106. The changelog's headings already follow
+  the conventions.
   - `CITATION.cff`, whose `preferred-citation` is the Frontiers in Genetics 2019 paper.
   - `AGENTS.md`, taking CLAUDE.md's rules on pull requests, which become every repository's (conventions
     § 21). Then CLAUDE.md goes, and `.gitignore` lists it.
@@ -400,8 +426,14 @@ the latest tag is `v0.4.0`.
 ### 2.T Build the template, in chromokit (L, no)
 
 **Done 26 November:** chromokit v0.2.0 (`63ecc3d`) carries the template and the report kit (R-0); v0.2.1
-(`3d3721c`) adds the template fixes that metacooler's pull request found (#2). The repositories' pull
-requests start from v0.2.1.
+(`3d3721c`) adds the template fixes that metacooler's pull request found (#2). The pull requests of the
+later repositories start from chromokit's latest tag.
+
+**v0.2.2 (5 December, branch `js/chromokit-v0.2.2`):** two fixes from the first migrations. The
+template's `release.yml` no longer runs CI on the tag, and `ci.yml` loses `workflow_call`: macOS
+runners can fail to come for hours, and the release stopped with them (hicstuff 4.1.0). Its pre-commit
+runs the ruff of `uv.lock` through `uv run --locked`, so the pin check of B.1 and the second edit of
+every Dependabot bump of ruff are gone. X-7 brings the three migrated repositories to it.
 
 Built before the repositories' pull requests (see "Order"), in the same chromokit pull request as the
 report kit (R-0), from the reference files the conventions name:
@@ -498,7 +530,7 @@ The user-visible changes of this plan go in the same release.
     docker.yml's actions up to date: checkout 4, setup-python 5, login 3, build-push 5.
 - [ ] **IG-3 Release.** M, docker.
   - **`cd.yml` becomes `release.yml`,** with:
-    - a tag check (`cd.yml` has none), and a CI run on the tag;
+    - a tag check (`cd.yml` has none), and no CI run on the tag (§ 14);
     - `twine check`, and a wheel smoke test (without a GPU, every command's `--help` works since #53);
     - trusted publishing: register `release.yml` on PyPI, then delete `PYPI_TOKEN`;
     - a GitHub release from the changelog.
@@ -596,8 +628,8 @@ What it already does as the conventions say:
   - **Pythons:** 3.13 and 3.14, and 3.15 allowed to fail; today it tests 3.10 to 3.12 only.
   - **Triggers:** pushes filtered to `master` (CI also names a `devel` branch), concurrency,
     `permissions` and `timeout-minutes`.
-  - **lint:** `uv lock --check`, ty (advisory), and the ruff-pin check (B.1). pre-commit pins ruff
-    v0.11.8 while the lock has 0.15.12.
+  - **lint:** `uv lock --check` and ty (advisory). pre-commit pins ruff v0.11.8 while the lock has
+    0.15.12: the template's hooks (0.2.2) run the locked ruff, with no pin to check (B.1).
   - **Coverage:** uploaded to Codecov, and held to 80 %, overall and on changed lines. Only
     `--cov-fail-under=60` checks it today, so its tests have to catch up before the project check
     passes.
@@ -608,10 +640,10 @@ What it already does as the conventions say:
     hicstuff 3.2.5, so the Hi-C mode has not met hicstuff 4.0.0 yet.
 - [ ] **TM-3 Release.** M, no.
   - **One `release.yml`** replaces two workflows that a tag starts side by side:
-    - `publish.yml` publishes to PyPI without waiting for the tests or checking the tag;
+    - `publish.yml` publishes to PyPI without checking the tag;
     - CI's `release` job makes the GitHub release, with no notes.
 
-    The new workflow checks the tag and runs CI on it, then `twine check`, the wheel's smoke test,
+    The new workflow checks the tag, then `twine check`, the wheel's smoke test,
     trusted publishing (the pypa action), and a GitHub release with the changelog's section.
   - **bump-my-version:** `pyproject.toml`, `uv.lock`, `zensical.toml`, the changelog, `CITATION.cff`.
   - **The conda lock, locked again at every release.**
@@ -675,11 +707,17 @@ What it already does as the conventions say:
 - [x] **X-1 metacooler's `downstream` job** (B.5): hicstuff's and metaTOR's tests, run against each
   metacooler pull request. M, no. Done in #35, allowed to fail (`continue-on-error`).
 - [ ] **X-2 A weekly leg against an upstream's default branch,** allowed to fail: hicstuff and metaTOR
-  against metacooler's, tinymapper against hicstuff's. S, no.
+  against metacooler's, tinymapper against hicstuff's. S, no. Done for hicstuff (#141) and metaTOR
+  (#106); tinymapper's is left.
   - metacooler's repository was private when this plan was written (26 November 2026). It was public when
     checked later that day, so the legs against it need no token. If it goes private again, they need a
     GitHub App token that can read it (conventions § 19).
 - [x] **X-3 The sdist contract:** in MC-5. Done in #35: `release.yml` checks for `tests/data` in the sdist.
+- [ ] **X-7 Bring the migrated repositories to chromokit v0.2.2.** S, no. `uvx copier update
+  --vcs-ref v0.2.2` in metacooler, hicstuff and metaTOR, after v0.2.2 is tagged. It swaps the pre-commit's
+  ruff hooks for the locked ruff and removes the pin check from `lint`; in metacooler it also removes
+  the CI run from `release.yml` and `workflow_call` from `ci.yml`, which hicstuff and metaTOR have
+  already dropped.
 - [ ] **X-4 An end-to-end toy dataset.** L, no. Reads, run through hicstuff, then metaTOR, then
   chromosomix's fixtures. Stored as a release asset, and run weekly.
 - [ ] **X-5 Versioned documentation for the zensical sites.** L, no. A copy per release, `/dev/` and
@@ -710,7 +748,7 @@ What it already does as the conventions say:
   - **metaTOR:** `metator pipeline` is compliant: `<name>.metator_<date>.log`, the header and the closing
     line. Its single commands (`network`, `partition`, `validation`, `mge`, `host`, …) write one too
     today. They keep it, and none is added: dropping them is a breaking change, for the maintainer to
-    decide for 2.0.0.
+    decide for 2.0.0. #106 left them as they are, and `AGENTS.md` says so.
   - **metacooler:** no log file, which is right: it has no pipeline, so every command logs to stderr
     only. Done in #35 (`cli/logging_utils.py`'s `setup_logging`). Its `AGENTS.md` and
     `docs/contributing.md` call this "an exception to § 11"; § 11 now makes it the rule, so reword them
@@ -729,11 +767,11 @@ What it already does as the conventions say:
     same name. Soft: scripts that read a log by its old name; a glob on `logs/*.log` still finds it.
   - **chromosomix:** a command line run that chains steps may write `<stem>.chromosomix_<date>.log`
     beside its outputs; a single command writes none. Optional.
-- [ ] **R-2 metaTOR adopts the kit.** S, no.
+- [x] **R-2 metaTOR adopts the kit.** S, no. Done in #106.
   - Its template now extends the kit's base, and `report.py` calls the kit's writers.
   - `report.txt` (format 1), `report_mqc.yaml` (id `metator`, the same columns) and the page's content
     are unchanged. The page takes chromokit's look.
-- [ ] **R-3 `hicstuff report`.** L, no.
+- [x] **R-3 `hicstuff report`.** L, no. Done in #141.
   - Reads a run's output directory, and runs at the end of `hicstuff pipeline`.
   - **The reads and the pairs,** from the numbers `hicstuff stats` reads off the log:
     - pairs sequenced and pairs mapped;
@@ -803,20 +841,20 @@ Each of R-2 to R-6, and R-8, also brings:
 | Repository | Next release | What users may notice from this plan |
 |---|---|---|
 | chromokit | its next minor | the report kit and the copier template; a repository sees nothing until it syncs or applies them |
-| metacooler | 0.5.0 | the `docs` extra removed; a report |
-| hicstuff | 4.1.0 | a report; the `dev` and `docs` extras removed; new dependency floors; release notes on GitHub; the image built from the wheel, same tags |
+| metacooler | 0.5.0, released (then 0.5.1) | the `docs` extra removed; a report |
+| hicstuff | 4.1.0, released | a report; the `dev` and `docs` extras removed; new dependency floors; release notes on GitHub; the image built from the wheel, same tags |
 | metaTOR | 2.0.0 | 2.0's own changes, plus: the license declared as `GPL-3.0-or-later`; the `docs` extra removed; image tags `X.Y.Z` added |
 | instaGRAAL | 0.3.0 | the breaking changes of #49 and #53 (in its changelog), and #54's documentation move and removed `docs` extra; from this plan: the `test` and `dev` extras removed, dependency floors, the Python cap reviewed, the log moved and written by `instagraal-endtoend` only, a report, images without the dev tools |
 | chromosight | 1.7.0 | Python ≥ 3.10 declared (≥ 3.6 before); dependency floors; docopt-ng; the documentation on GitHub Pages; a report; no Dockerfile |
 | chromosomix | 0.22.0 | the widgets on PyPI and R-universe |
-| tinymapper | 0.15.0 | conda-lock no longer installed with it; the `dev` extra removed; the log renamed; a report; a release workflow that waits for the tests; documentation |
+| tinymapper | 0.15.0 | conda-lock no longer installed with it; the `dev` extra removed; the log renamed; a report; a single release workflow, which checks the tag; documentation |
 
 With one pull request per repository, each repository's logs and report ship in the release above.
 
 The order of releases:
-- chromokit releases first, with the kit and the template (done: v0.2.0, v0.2.1).
-- metacooler releases next (0.5.0: merged, not yet released).
-- hicstuff and metaTOR follow.
+- chromokit releases first, with the kit and the template (done: v0.2.0, v0.2.1; v0.2.2 follows).
+- metacooler releases next (done: 0.5.0, 0.5.1).
+- hicstuff and metaTOR follow (hicstuff 4.1.0 done; metaTOR 2.0.0 not cut).
 - instaGRAAL and chromosight do not depend on the others.
 - Bioconda follows every release whose run dependencies changed.
 
@@ -907,16 +945,32 @@ ls "$out"
 
 ## Appendix B: snippets
 
-### B.1 Pre-commit's ruff is the locked ruff
+### B.1 Pre-commit runs the locked ruff
 
-For the `lint` job. Tested: it passes on metaTOR, and fails on hicstuff (v0.11.8 against 0.17.5) and on
-metacooler (v0.15.14 against 0.17.4).
+**Replaces** a lint step that checked pre-commit's ruff `rev` against the ruff of `uv.lock`. That step
+failed every Dependabot bump of ruff, which edits `uv.lock` and not `.pre-commit-config.yaml`. The hooks
+are `local`: they run the ruff of the environment, so there is one ruff and nothing to keep equal. They
+are `astral-sh/ruff-pre-commit`'s two hooks, on the files those take (ruff-pre-commit v0.17.6):
 
-```bash
-locked=$(awk '/^name = "ruff"$/ { getline; gsub(/"/, "", $3); print $3; exit }' uv.lock)
-grep -A3 'astral-sh/ruff-pre-commit' .pre-commit-config.yaml | grep -q "rev: v$locked\$" ||
-  { echo "::error::pre-commit's ruff is not the ruff in uv.lock ($locked)"; exit 1; }
+```yaml
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run --locked ruff check --force-exclude --fix
+        language: system
+        types_or: [python, pyi, jupyter]
+        require_serial: true
+      - id: ruff-format
+        name: ruff format
+        entry: uv run --locked ruff format --force-exclude
+        language: system
+        types_or: [python, pyi, jupyter, markdown]
+        require_serial: true
 ```
+
+chromokit's template writes them from v0.2.2. Before it, metacooler, hicstuff and metaTOR had the pin and its
+check (X-7).
 
 ### B.2 This version's changelog section
 
