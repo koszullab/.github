@@ -52,11 +52,11 @@ see. Those are left as they were.
 | instaGRAAL | #53 and #54 merged (26 November). Its pull request has not started, and 0.3.0 is not released (the latest tag, and PyPI, are at 0.2.0) |
 | chromosight, tinymapper, chromosomix | Not started |
 | 1.1 metacooler on bioconda | Done: bioconda has 0.4.0 and 0.5.1. metaTOR 2.0 is not there, as it is not released (1.3.10 is the latest); hicstuff's recipe is the maintainer's, no longer tracked here |
-| X-7 the migrated repositories to chromokit v0.2.2 | Pull requests open on 5 December: [metacooler#44](https://github.com/js2264/metacooler/pull/44), [hicstuff#147](https://github.com/koszullab/hicstuff/pull/147) and [metaTOR#111](https://github.com/koszullab/metaTOR/pull/111). Until they merge, the next Dependabot bump of ruff fails Lint in all three |
+| X-7 the migrated repositories to chromokit v0.2.2 | Done, all three merged on 5 December: [metacooler#44](https://github.com/js2264/metacooler/pull/44), [hicstuff#147](https://github.com/koszullab/hicstuff/pull/147) and [metaTOR#111](https://github.com/koszullab/metaTOR/pull/111). Lint has no pin to check any more, so a Dependabot bump of ruff, which edits `uv.lock` alone, should pass it; none has come since |
 
 **Next:** sessions 5 to 7 of `SESSION_PROMPTS.md` can start, as chromokit v0.2.2 is tagged. Session 8
-started on 5 December. Review and merge the three X-7 pull requests (metacooler#44, hicstuff#147,
-metaTOR#111), after which a Dependabot bump of ruff passes Lint there.
+started on 5 December. X-7 is done: the next Dependabot bump of ruff in metacooler, hicstuff or metaTOR is
+the first to show that Lint passes without a second edit.
 
 ## Ground rules
 
@@ -722,8 +722,7 @@ What it already does as the conventions say:
     checked later that day, so the legs against it need no token. If it goes private again, they need a
     GitHub App token that can read it (conventions § 19).
 - [x] **X-3 The sdist contract:** in MC-5. Done in #35: `release.yml` checks for `tests/data` in the sdist.
-- [ ] **X-7 Bring the migrated repositories to chromokit v0.2.2.** S, no. **Pull requests open on
-  5 December, not merged:** [metacooler#44](https://github.com/js2264/metacooler/pull/44),
+- [x] **X-7 Bring the migrated repositories to chromokit v0.2.2.** S, no. **Done, merged on 5 December:** [metacooler#44](https://github.com/js2264/metacooler/pull/44),
   [hicstuff#147](https://github.com/koszullab/hicstuff/pull/147) and
   [metaTOR#111](https://github.com/koszullab/metaTOR/pull/111), each from `uvx copier update --vcs-ref
   v0.2.2`. It swaps the pre-commit's ruff hooks for the locked ruff and removes the pin check from `lint`;
