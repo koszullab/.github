@@ -34,29 +34,54 @@ to 4, its log and report items (R-1 to R-8), and its cross-repository jobs (X-1,
 too, before them, holding the report kit (R-0) and the template (2.T). The phases list what goes in each
 pull request; "Order" says how the pull requests land.
 
-## Status, 5 December 2026
+## Status, 6 December 2026
 
-Checked on 5 December against the repositories' heads, tags and branches, PyPI, ghcr.io and bioconda's
-repodata. The checkboxes below follow it. **Not checked:** CI on hicstuff's and metaTOR's heads and their
-open pull requests (no GitHub API access to them), the two private repositories (chromosomix and
-tinymapper) since 25 November, the settings items (0.2, 0.3), Zenodo, and what only the maintainer can
-see. Those are left as they were.
+Checked on 6 December against the repositories' heads and tags, PyPI, npm, ghcr.io and bioconda's
+repodata, and, for chromokit, metacooler, hicstuff and metaTOR, the GitHub API (pull requests, CI, settings).
+What the pull requests of instaGRAAL, chromosight, tinymapper and chromosomix say, and what is left to the
+maintainer, comes from the final reports of the sessions that made them (their descriptions could not be
+read on GitHub). **Not checked:** CI on the heads of those four repositories, their open pull requests and
+GitHub releases, R-universe and Bioconductor (not reachable), the settings of every repository but
+metacooler, hicstuff, metaTOR, chromokit and `.github` (the rulesets and merge methods below), and Zenodo.
 
 | Step | State |
 |---|---|
 | `.github` repositories (0.1) | Done |
-| chromokit: the report kit (R-0) and the template (2.T) | Done: v0.2.0 and v0.2.1 (26 November), and **v0.2.2** (5 December: #5 merged, tag and release published, CI green on the tag). The template's release stops running CI on the tag, its pre-commit runs the locked ruff instead of pinning one, and the Hugo starter builds on Hugo 0.156.0 and later (2.T, X-7) |
-| metacooler (MC-1 to MC-6, R-1, R-4, X-1) | Done and released: **0.5.0** (30 November) and **0.5.1** (1 December, #42), on PyPI and GitHub. Open: MC-5's Zenodo step |
-| hicstuff (HS-1 to HS-6, R-1, R-3, X-2) | Pull request #141 merged on 1 December, with `hicstuff report` (R-3) and X-2's weekly leg. **4.1.0 released** on PyPI and ghcr.io (the GitHub release was not checked), after #143 took CI off its `release.yml`. The maintainer has dealt with the leftovers (the old trusted publisher, the `buildcache` tag, the Zenodo DOI), and they are no longer tracked here |
-| metaTOR (MT-1 to MT-5, R-1, R-2, X-2) | Pull request #106 merged on 1 December, then #108 (`metacooler>=0.5.1`). **2.0.0 is not cut, by the maintainer's decision, until further notice** (the latest tag, and PyPI, are at 1.4.0). #110 merged on 5 December: its `release.yml` no longer waits for CI on the tag. **Decided: the single commands keep their log files** (R-1). Open: MT-7, which waits for 2.0.0 |
-| instaGRAAL | #53 and #54 merged (26 November). Its pull request has not started, and 0.3.0 is not released (the latest tag, and PyPI, are at 0.2.0) |
-| chromosight, tinymapper, chromosomix | Not started |
-| 1.1 metacooler on bioconda | Done: bioconda has 0.4.0 and 0.5.1. metaTOR 2.0 is not there, as it is not released (1.3.10 is the latest); hicstuff's recipe is the maintainer's, no longer tracked here |
-| X-7 the migrated repositories to chromokit v0.2.2 | Pull requests open on 5 December: [metacooler#44](https://github.com/js2264/metacooler/pull/44), [hicstuff#147](https://github.com/koszullab/hicstuff/pull/147) and [metaTOR#111](https://github.com/koszullab/metaTOR/pull/111). Until they merge, the next Dependabot bump of ruff fails Lint in all three |
+| chromokit: the report kit (R-0) and the template (2.T) | v0.2.0 and v0.2.1 (26 November), v0.2.2 (5 December) and **v0.3.0** (6 December, #6: release candidates, `X.Y.ZrcN`). **The fixes that sessions 5 to 7 found in the template are not made:** v0.3.0 has none of them (2.T, X-8) |
+| metacooler (MC-1 to MC-6, R-1, R-4, X-1, X-7) | Done and released: 0.5.0, 0.5.1 and **0.6.0** (6 December, #45: dendrograms), on PyPI and GitHub. X-7 merged (#44). Open: MC-5's Zenodo step |
+| hicstuff (HS-1 to HS-6, R-1, R-3, X-2, X-7) | Done. 4.1.0 is on PyPI, ghcr.io and now **bioconda**. X-7 merged (#147). Two Dependabot pull requests are open, #144 and #146, with CI green |
+| metaTOR (MT-1 to MT-5, R-1, R-2, X-2, X-7) | #106, #108, #110 and X-7 (#111) merged. **#112 merged on 6 December** (the dendrograms are stored, and `metator scaffold` runs instaGRAAL's refine): its `scaffold` extra needs `instagraal>0.2.0`, which no release satisfies until instaGRAAL 0.3.0. **2.0.0 is not cut, and the maintainer does not want it cut for now** (the latest tag, and PyPI, are at 1.4.0). **Decided: the single commands keep their log files** (R-1). Open: MT-7, which waits for 2.0.0. The one red check on master is Dependabot's own job (a security update of `filelock`, which cannot be fixed on Python 3.10: the safe version needs 3.11) |
+| instaGRAAL (IG-1 to IG-5, R-1, R-5) | **#56 merged** on 6 December (`da64664`). **0.3.0 is not released** (the latest tag, and PyPI, are at 0.2.0): its session plans a candidate, `0.3.0rc1`, first. #58, a draft that brings it to chromokit v0.3.0, is open and was still being worked on (reported by the session, not checked on GitHub) |
+| chromosight (CS-1 to CS-7, R-1, R-6) | **#71 merged** and **1.7.0 released** on PyPI (6 December). Bioconda still has 1.6.3: its recipe is a draft in #71's description |
+| tinymapper (TM-1 to TM-6, R-1, R-8, X-2) | **#5 and #10 merged**, **0.15.0 and 0.15.1 released** on PyPI (6 December). The conda lock still pins 0.14.25 (TM-3), and the bioconda recipe is a draft in #5's description (TM-7) |
+| chromosomix (CX-1 to CX-6, R-1, R-7) | **#190 (5 December), #197 and #198 merged. 0.22.0 released** (6 December) on npm, PyPI (the widget's first release) and ghcr.io. The R package is numbered 0.99.0, for Bioconductor, and nothing is submitted there |
+| 1.1 bioconda | Done for metacooler (0.5.1; 0.6.0 is not there yet) and hicstuff (4.1.0). chromosight has 1.6.3 and metaTOR 1.3.10. instaGRAAL, tinymapper and chromosomix have no recipe |
+| X-7 the migrated repositories to chromokit v0.2.2 | Done: metacooler#44, hicstuff#147 and metaTOR#111 merged on 5 December |
 
-**Next:** sessions 5 to 7 of `SESSION_PROMPTS.md` can start, as chromokit v0.2.2 is tagged. Session 8
-started on 5 December. Review and merge the three X-7 pull requests (metacooler#44, hicstuff#147,
-metaTOR#111), after which a Dependabot bump of ruff passes Lint there.
+**Lessons of sessions 5 to 7,** all in 2.T and X-8 unless said here:
+- **Set the ruleset before a migration pull request merges.** Dependabot's auto-merge (`gh pr merge --auto`)
+  merges at once when the branch has no ruleset: tinyMapper's #7 merged 18 seconds after #5, before any CI
+  ran, raised the floors of pydantic, pyyaml and rich-click and brought ruff 0.17, which turned Lint red,
+  and 0.15.0 was cut on top of it. 0.15.1 (#10) restored the floors. On 6 December metacooler, hicstuff and
+  metaTOR each have one ruleset and allow auto-merge; tinyMapper had none, and neither have chromokit nor
+  `.github`. See 0.2.
+- **Squash merges break `.git-blame-ignore-revs`** when a pull request holds a reformatting commit that the
+  file names: chromosight's #71 was squash-merged, and the commit it names no longer exists on master.
+
+**Next,** in this order:
+1. **The maintainer's settings, which no pull request can make** (0.2, 0.3, 1.4, MC-5): rulesets, merge methods
+   and auto-merge (tinyMapper first, before Dependabot's next Monday run); `CODECOV_TOKEN` as an organisation
+   secret (0.3); a trusted publisher on PyPI for instaGRAAL's, chromosight's and tinymapper's `release.yml`
+   (environment `pypi`), then deleting the tokens; GitHub Pages set to GitHub Actions (tinymapper's source is
+   still Jekyll); CodeQL default setup; deleting the Read the Docs projects (1.4); Zenodo (MC-5). Each
+   repository's own list is in its section.
+2. **instaGRAAL:** decide #58 (marking it ready starts a paid GPU run), then 0.3.0rc1, then 0.3.0. metaTOR's
+   `scaffold` extra installs nothing until 0.3.0 is out.
+3. **Conda:** lock tinymapper's environment for 0.15.1 and send its recipe (TM-7), and chromosight's, which
+   is a draft in #71's description (1.1). Both need the sdist's sha256.
+4. **X-8:** chromokit v0.3.1 with the template fixes, then `copier update` in the six repositories. The three
+   decisions in it come first.
+5. **Left to wait:** MT-7, which waits for metaTOR 2.0.0 (not for now); X-4 to X-6, which are optional.
 
 ## Ground rules
 
@@ -179,7 +204,10 @@ Each pull request is made in a session of its own, in the same steps. chromosomi
 - [ ] **0.2 Audit each repository's settings** against conventions § 19, which the checkouts don't show.
   S per repository. Check:
   - merge methods, auto-merge, deleting head branches;
-  - the ruleset on the default branch, and its required checks;
+  - the ruleset on the default branch, and its required checks. **Add it before a migration pull request
+    merges**, or Dependabot's auto-merge merges untested (tinyMapper #7). Checked on 6 December: metacooler,
+    hicstuff and metaTOR have one ruleset each, with auto-merge allowed and head branches deleted;
+    chromokit and `.github` have none. The others were not checked;
   - private vulnerability reporting, Dependabot alerts and security updates;
   - CodeQL default setup;
   - the Pages source;
@@ -197,8 +225,9 @@ Each pull request is made in a session of its own, in the same steps. chromosomi
   - Recipe: `noarch: python`. The run dependencies are those of `pyproject.toml`: cooler, h5py, numpy,
     pandas, rich-click, rich, pyfaidx, matplotlib, scipy, click, pyyaml, pyarrow. Tests: `metacooler --help`
     and the import.
-  - **Not tracked here:** hicstuff's recipe (bioconda has 3.3.0, and 4.0.0 and 4.1.0 are on PyPI), which
-    is the maintainer's. metaTOR's for 2.0 is MT-7.
+  - **hicstuff's recipe:** done by the maintainer, bioconda has 4.1.0 (6 December). metaTOR's for 2.0 is
+    MT-7; tinymapper's is TM-7, and chromosight's (bioconda has 1.6.3; the recipe for 1.7.0 is a draft in #71's
+    description, with a blank sha256) has no item of its own.
   - **Out of date, and for the next `copier update` in metacooler:** its `docs/contributing.md` says "metacooler
     is not on bioconda yet", and its `.copier-answers.yml` has `bioconda: false`. Both were written before
     bioconda had it.
@@ -207,7 +236,7 @@ Each pull request is made in a session of its own, in the same steps. chromosomi
     build.
   - The tags 0.2.0 left behind, `v0.2.0` and `latest`, hold whichever CUDA build finished last. They stay
     until 0.3.0; the docs point to `master-cuda<cuda>` in the meantime.
-- [ ] **1.3 Turn on Dependabot in chromosomix.** S, no.
+- [x] **1.3 Turn on Dependabot in chromosomix.** S, no. Done in #190.
   - `npm` for `/`, `/documentation` and `/notebooks/viewers` (three lockfiles), with minor and patch
     updates grouped;
   - `github-actions`;
@@ -438,11 +467,62 @@ which Hugo 0.156.0 deprecated and a later release removed, so `Example (hugo)` f
 it reads `hugo.Data` from 0.156.0 and `site.Data` before, and builds with the four versions tried (0.147.8, 0.155.3, 0.156.0 and 0.171.0). X-7 brings the
 three migrated repositories to it.
 
-**Open for a later chromokit release:** `uvx copier update` writes `docs/api/<package>.md` again in a
-repository that does not keep the package page (it is in `_skip_if_exists`, so a deleted file is written
-back). metaTOR, which has a page per module, deleted it by hand in X-7. A repository that keeps no such page
-does the same after every update, until the template has a question for it. The deprecation warnings of
-Hugo 0.158.0 (`languageCode`) stay until the theme's `min_version` moves.
+**v0.3.0 (6 December, #6; tagged and released):** the template cuts release candidates. `[tool.bumpversion]`
+reads `X.Y.ZrcN` (PEP 440): `bump --new-version X.Y.Zrc1` makes a candidate, `bump pre_n` the next one and
+`bump pre_l` the release. `release.yml` tells a pre-release by its version: it goes to PyPI, makes no GitHub
+release (Zenodo archives every published release, and its records cannot be deleted), and its image is never
+`latest`. `docs/contributing.md` belongs to the repository, so a repository copies the paragraph by hand.
+No repository is on it yet but instaGRAAL's #58. Conventions § 14 does not cover candidates yet.
+
+**Template fixes, found by sessions 5 to 7 and not made** (they were told to list them, not to edit
+chromokit; X-8 makes them). They come from chromosight #71, tinyMapper #5 and #10, instaGRAAL #56 and
+instaGRAAL's #58, and from X-7 in metaTOR. A few were checked in chromokit's `main` (the `-V` in `_LEFT_OUT`,
+`_FIRST_CELL`, no dependency review, the whitespace hooks); the rest are as the sessions describe them.
+- **Written wrongly, or again after a repository removed it**
+  1. `docs/api/<package>.md` is written by every `copier copy` and `update` in a repository whose API pages
+     are per module (it is in `_skip_if_exists`, which skips only a file that exists): metaTOR in X-7 and
+     instaGRAAL in #56 and #58 each deleted it by hand.
+  2. `docs_url`'s default lowercases the repository's name: instaGRAAL's `/instagraal/` is a 404.
+  3. `maintainers: []` makes the authors the maintainers, and `site_author` and `copyright` come from the first
+     author (chromosight's holder is the laboratory).
+  4. The formats page says every command writes a log, which § 11 leaves to the pipeline; for `cli: scripts`
+     it names `instagraal report` for `instagraal-report`.
+  5. Comments are not re-wrapped after substitution (a 115 to 120 character header in `ci.yml` and `docs.yml`;
+     `python_cap_reason` on one line), `AGENTS.md`'s description runs into the next sentence and its layout
+     block does not line up.
+  6. The Dockerfile's Ubuntu branch installs the distribution's `python3`, with no compiler or headers for an
+     sdist dependency such as pycuda, and its "Dependabot updates the base" is untrue with `image_variants`
+     (dependabot-core#6067).
+- **The generated checks**
+  7. `tests/test_docs.py`'s `_LEFT_OUT` drops `-V` from every command as if it were `--version` (chromosight's
+     is `--tsvd`); `_FIRST_CELL` ends a cell at an escaped `\|` and reads `{auto,raw}` as two options; and it
+     is formatted for line lengths 88 to 130, not 79.
+  8. The whitespace hooks (`trailing-whitespace`, `end-of-file-fixer`) rewrite committed fixtures, whose
+     lines end with a tab or a space (chromosight's notebooks and kernels, tinymapper's `tests/report/run/`,
+     hicstuff's and metaTOR's test data): skip the test data by default.
+  9. `release.yml`'s smoke test runs only the main command's `--version` and `--help`: it could run the
+     `--help` of every console script of the wheel.
+  10. `ci.yml` has no MultiQC step (§ 12) and no option for a conda integration-test job, which tinymapper
+      keeps by hand (micromamba from conda-forge, checked by its sha256).
+  11. chromokit's test answers for chromosight, tinymapper and instaGRAAL (`test/fixtures/template/answers/`)
+      differ from the repositories' own: `entry_point`, `line_length`, `license`, `cli`, `authors`, `status`,
+      `paper`, `maintainers`.
+- **The report kit:** `write_mqc` declares only the columns the sample has values in, so a run's file hides
+  the columns of the runs beside it (tinymapper declares every column after writing), and it turns every
+  value into a number, so a text column such as the mode cannot be in General Statistics.
+- **Decisions, which the sessions raised and did not take**
+  12. **§ 19's dependency review.** No template workflow runs `actions/dependency-review-action`, so no
+      repository has one: chromosomix added it and removed it at the maintainer's request (the dependency
+      graph API answered 403). Add the workflow, or take it out of § 19.
+  13. **Dependabot's `versioning-strategy`.** The template sets none, so a uv update can raise a `>=` floor of
+      `pyproject.toml` (tinyMapper's #7). #10 added `increase-if-necessary` there, and whether uv's updater
+      honours it is unverified (dependabot-core#12162 says it does not). If it does not, `dependabot-automerge.yml`
+      could leave out the pull requests that change `pyproject.toml`.
+  14. **Auto-merge without a ruleset.** The workflow says `gh pr merge --auto` fails without one, and in
+      tinyMapper it merged at once. The template could check that a ruleset exists, or the plan could make
+      the ruleset the first step (0.2).
+
+The deprecation warnings of Hugo 0.158.0 (`languageCode`) stay until the theme's `min_version` moves.
 
 Built before the repositories' pull requests (see "Order"), in the same chromokit pull request as the
 report kit (R-0), from the reference files the conventions name:
@@ -502,7 +582,8 @@ Apply the template to each, then do the items below.
 
 The user-visible changes of this plan go in the same release.
 
-- [ ] **IG-1 Packaging.** M, soft.
+- [x] **IG-1 Packaging.** M, soft. Done in #56. The Python cap is lifted: the GPU run passed on 3.10 to 3.14.
+  pyfaidx is dropped.
   - **Groups:** the `test` and `dev` extras become dependency groups, as `docs` already is.
     `pip install instagraal[dev]` then warns. The Dockerfile installs `[gpu,dev]`; IG-3 replaces that.
   - **Unused tools to drop:**
@@ -526,7 +607,8 @@ The user-visible changes of this plan go in the same release.
   - **`scripts/instagraal-setup`** installs from a `requirements.txt` that does not exist, and compiles
     pycuda by hand. Delete it (the sdist ships it), or rewrite it around the `gpu` extra.
   - **The snapshot (A).**
-- [ ] **IG-2 CI.** M, no.
+- [x] **IG-2 CI.** M, no. Done in #56. ty stays advisory. The 80 % project coverage is met only by leaving the ten
+  GPU-only scaffolder modules out of Codecov (#58): 40 % on the CPU tests, about 76 % with the GPU tests.
   - **test-cpu:**
     - install through uv (`uv sync --locked`), without the `gpu` extra;
     - it runs on every push and every pull request alike: filter pushes to `master`;
@@ -537,7 +619,8 @@ The user-visible changes of this plan go in the same release.
     both.
   - **`changelog.yml`, and Dependabot with auto-merge.** Its first pull request brings test-cpu's and
     docker.yml's actions up to date: checkout 4, setup-python 5, login 3, build-push 5.
-- [ ] **IG-3 Release.** M, docker.
+- [x] **IG-3 Release.** M, docker. Done in #56, not released. The image keeps instaGRAAL's own Dockerfile (Python 3.12
+  from deadsnakes, with headers). Register `release.yml` as the trusted publisher on PyPI before the tag.
   - **`cd.yml` becomes `release.yml`,** with:
     - a tag check (`cd.yml` has none), and no CI run on the tag (§ 14);
     - `twine check`, and a wheel smoke test (without a GPU, every command's `--help` works since #53);
@@ -548,20 +631,35 @@ The user-visible changes of this plan go in the same release.
     - Keep #54's tags and its `master-cuda*` builds.
     - Drop the Dockerfile's hand-written `LABEL` and its bump-my-version entry: metadata-action writes
       the labels.
-- [ ] **IG-4 Documentation, after #54.** S, no.
+- [x] **IG-4 Documentation, after #54.** S, no. Done in #56: the site is at `https://koszullab.github.io/instaGRAAL/`,
+  with its case kept. The Read the Docs project is still to delete (1.4).
   - Set **Settings → Pages → Source** to GitHub Actions, or the deploy job fails (#54's to-do list).
   - Delete the Read the Docs project (1.4).
   - Run `npx github:js2264/chromokit check` in docs.yml; #54 ran it by hand.
-- [ ] **IG-5 Metadata.** S, no.
+- [x] **IG-5 Metadata.** S, no. Done in #56.
   - `CITATION.cff`, from `docs/citation.md` (Genome Biology 2020, `10.1186/s13059-020-02041-z`).
   - `AGENTS.md`.
   - pre-commit as in conventions § 5. It replaces hooks v2.3.0, black 22.3.0 and ruff v0.6.9 (from the
     old `charliermarsh` URL).
   - `.editorconfig`, `.gitattributes`, and a Codecov badge once IG-2 uploads.
 
-### chromosight, next release 1.7.0
+**Left to the maintainer** (from the session's report): the Pages source (GitHub Actions); a trusted publisher on
+PyPI for `release.yml` (environment `pypi`), then delete `PYPI_TOKEN`; the ruleset, with the required-check names
+of `ci.yml`; CodeQL default setup; `CODECOV_TOKEN` (0.3); delete the Read the Docs project (1.4); decide #58
+(it takes the template to v0.3.0 and the 3.10 to 3.14 GPU matrix into `release.yml`: marking it ready starts a
+paid 10-pod run); release 0.3.0 (`bump --new-version 0.3.0rc1`, then `bump pre_l`). **What users may notice in
+0.3.0:** the log moves to `<name>.instagraal_<date>.log` and only `instagraal-endtoend` writes it;
+`instagraal-report`; the `[dev]` and `[test]` extras warn; dependency floors; Python 3.10 or later with no
+upper cap; the images; the documentation URL.
 
-- [ ] **CS-1 Packaging.** M, soft.
+### chromosight, released as 1.7.0
+
+- [x] **CS-1 Packaging.** M, soft. Done in #71, with differences: **rich-click, not docopt-ng** (the maintainer's
+  decision; the `cmd_*` functions still receive docopt's dictionary), ruff formatting at the repository's 79
+  characters, and two pandas 3 fixes beyond the plan (ground rule 2's one exception: under pandas 3 the output
+  now matches pandas 2's). **Released as 1.7.0, as planned.** The session had recommended 2.0.0, as rich-click
+  changes usage errors to exit status 2 and refuses shortened options (conventions § 18); the changelog lists
+  both under *Breaking changes*.
   - **`pyproject.toml` (hatchling)** replaces `setup.py`, `setup.cfg`, `MANIFEST.in` and
     `requirements.txt`.
   - **Version:** written in `pyproject.toml`, as the conventions say. `chromosight/version.py`, which
@@ -577,7 +675,8 @@ The user-visible changes of this plan go in the same release.
     snapshot's `--help` and the tests do not change.
   - **Tests:** nose2 → pytest, which collects both the unittest classes and the plain test functions.
   - **The `dev` group.**
-- [ ] **CS-2 CI.** M, no.
+- [x] **CS-2 CI.** M, no. Done in #71. `codeql.yml` is deleted for default setup (a setting, 0.2). No dependency
+  review (the template has none: 2.T, fix 12).
   - The template's ci.yml replaces `build.yml`, which:
     - runs on every push and every pull request alike;
     - uses actions v2;
@@ -585,27 +684,35 @@ The user-visible changes of this plan go in the same release.
     - runs nose2.
   - Delete `codeql.yml`, which runs CodeQL v2, in favour of default setup (0.2).
   - Dependabot with auto-merge, and `changelog.yml`.
-- [ ] **CS-3 Release.** S, no.
+- [x] **CS-3 Release.** S, no. Done in #71, and 1.7.0 was released from it (6 December).
   - The template's `release.yml` replaces `python-publish.yml`, which:
     - runs on `release: created`;
     - has a `branches:` filter, which release events ignore;
     - publishes with a token, built with `setup.py sdist bdist_wheel`.
   - Register the trusted publisher, then delete `PYPI_TOKEN`.
-- [ ] **CS-4 Documentation.** L, no.
+- [x] **CS-4 Documentation.** L, no. Done in #71; `TUTORIAL.md` stays as a pointer page. The Read the Docs project is
+  still to delete (1.4).
   - Sphinx → zensical and chromokit; `TUTORIAL.md` becomes guides.
   - The two notebooks: link to them (GitHub renders them), or convert them to pages.
   - The API reference from mkdocstrings.
   - Then delete the Read the Docs project (1.4).
-- [ ] **CS-5 Metadata.** S, no.
+- [x] **CS-5 Metadata.** S, no. Done in #71.
   - `docs/changelog.md`, rebuilt from the GitHub releases.
   - `CITATION.cff`, citing the Nature Communications 2020 paper.
   - `CONTRIBUTING.md`, `AGENTS.md`, pre-commit, `.editorconfig`, `.gitattributes`.
   - Delete the Makefile: its targets call `setup.py`, twine and nose2.
-- [ ] **CS-6 Delete the Dockerfile.** S, docker. Its base is miniconda 4.8.2, and no workflow ever built
+- [x] **CS-6 Delete the Dockerfile.** S, docker. Done in #71. Its base is miniconda 4.8.2, and no workflow ever built
   it. The README already points to the BioContainers image.
-- [ ] **CS-7 Large files.** The two 12 MB GIFs stay in history, and the pre-commit hook stops new ones.
+- [x] **CS-7 Large files.** The two 12 MB GIFs stay in history, and the pre-commit hook stops new ones. Done in #71.
 
-### tinymapper, next release 0.15.0
+**Left to the maintainer** (from the session's report): the Pages source (GitHub Actions); a trusted publisher
+on PyPI for `release.yml` and the `pypi` environment; the ruleset; CodeQL default setup (the workflow is deleted);
+the `no-changelog` label; the About homepage; delete the Read the Docs project (1.4); `CODECOV_TOKEN` (0.3); the
+bioconda recipe. **Known bugs, not fixed, as ground rule 2 asks:** q-values are NaN when one pair of a run lacks a
+p-value, and pairs that cannot be placed are written with float bins. The squash merge broke
+`.git-blame-ignore-revs` (see Status).
+
+### tinymapper, released as 0.15.0 and 0.15.1
 
 tinymapper maps and processes ChIP-seq, RNA-seq, ATAC-seq, MNase-seq, Hi-C and shotgun reads. It
 orchestrates programs that pip cannot install: bwa-mem2, bowtie2, STAR, samtools, deepTools, MACS3,
@@ -619,7 +726,8 @@ What it already does as the conventions say:
 - a sdist that leaves out its 200 MB of test data;
 - integration tests run with the real programs, in a micromamba environment made from the conda lock.
 
-- [ ] **TM-1 Packaging.** S, soft.
+- [x] **TM-1 Packaging.** S, soft. Done in #5. The `dev` extra is removed outright, and rich-click's floor is 1.8.6,
+  which the `bounds` job demanded.
   - **conda-lock** moves from the runtime dependencies to the dev group. No module imports it: only the
     README's development cycle runs it, to lock the conda environment again. Today every install pulls it
     and its dependencies.
@@ -633,7 +741,8 @@ What it already does as the conventions say:
   - **The legacy `tinyMapper.sh`** at the root (1,617 lines of bash, "LEGACY_MODE") is not installed. Keep
     it, or move it to an `archive/` folder with a line in the README.
   - **The snapshot (A).**
-- [ ] **TM-2 CI.** M, no.
+- [x] **TM-2 CI.** M, no. Done in #5, with the weekly hicstuff leg (X-2). micromamba is downloaded from conda-forge
+  and checked by its sha256, as `setup-micromamba` could not be pinned to a commit. ty stays advisory.
   - **Pythons:** 3.13 and 3.14, and 3.15 allowed to fail; today it tests 3.10 to 3.12 only.
   - **Triggers:** pushes filtered to `master` (CI also names a `devel` branch), concurrency,
     `permissions` and `timeout-minutes`.
@@ -647,7 +756,11 @@ What it already does as the conventions say:
     programs runs its `install` job.
   - **A weekly leg against hicstuff's default branch** (X-2), allowed to fail. The conda lock pins
     hicstuff 3.2.5, so the Hi-C mode has not met hicstuff 4.0.0 yet.
-- [ ] **TM-3 Release.** M, no.
+- [ ] **TM-3 Release.** M, no. Done in #5, and released as **0.15.0 and 0.15.1** (6 December), except the conda lock:
+  it still pins tinymapper 0.14.25. 0.15.0 was cut on top of Dependabot's #7, which had raised the floors and
+  turned Lint red; #10 restored the floors, and 0.15.1 carries them. Lock the environment for 0.15.1
+  (`chore(env): lock the environment for v0.15.1`), skipping 0.15.0, whose lock overlays second copies of
+  pydantic, PyYAML and rich-click from pip.
   - **One `release.yml`** replaces two workflows that a tag starts side by side:
     - `publish.yml` publishes to PyPI without checking the tag;
     - CI's `release` job makes the GitHub release, with no notes.
@@ -660,7 +773,7 @@ What it already does as the conventions say:
     - `env/tinymapper.yaml` installs tinymapper from the head of the default branch, not from a release.
     - Since the README installs `env/conda-lock.yml` from `master`, that path stays, and it pins the
       release it was locked for.
-- [ ] **TM-4 Documentation.** L, no.
+- [x] **TM-4 Documentation.** L, no. Done in #5. The Pages source is still Jekyll until it is set to GitHub Actions.
   - zensical and chromokit replace `_config.yml`, the Jekyll theme that GitHub Pages renders the README
     with. The site stays where it is.
   - The README's sections become pages:
@@ -671,35 +784,50 @@ What it already does as the conventions say:
     - the development cycle, on the contributing page.
   - `cli.md`, `tests/test_docs.py`, docs.yml.
   - `docs/changelog.md`, started from the GitHub releases; a citation page.
-- [ ] **TM-5 Test data.** M, no.
+- [x] **TM-5 Test data.** M, no. Done in #5: `tests/build_indexes.sh` builds the indexes, which are out of git (history
+  is not rewritten). `tests/` is still 75 MB, with five tracked files over 5 MB.
   - `tests/` holds two genomes with their bowtie2 and bwa-mem2 indexes, about 200 MB. The largest index
     files are 36 MB, and even a shallow clone fetches 151 MB.
   - Build the indexes in CI from the FASTA files, or fetch them from a release asset, and add the
     large-file hook. History keeps the files: it is not rewritten.
-- [ ] **TM-6 Metadata.** S, no.
+- [x] **TM-6 Metadata.** S, no. Done in #5.
   - `CITATION.cff`, a `CONTRIBUTING.md` pointer and `AGENTS.md`.
   - pre-commit as in conventions § 5.
   - `.editorconfig` and `.gitattributes`.
   - README badges.
   - `.gitignore`: its generator left an error line in it ("jupyternotebook is undefined").
-- [ ] **TM-7 Conda and image.** M, conda and docker.
+- [ ] **TM-7 Conda and image.** M, conda and docker. A draft in #5's description only (`noarch: python`, every program
+  a run dependency, `hicstuff>=4.1.0`, which bioconda now has). It waits for 0.15.1's sdist sha256 and for the
+  locked environment, and for the maintainer to send it.
   - A bioconda recipe with every program as a run dependency, so that `conda install tinymapper`
     replaces the lock for users. BioContainers then builds the image.
   - It needs hicstuff 4 on conda first (1.1), if it requires hicstuff 4.
 
+**Left to the maintainer** (from the session's report): the ruleset (**first**, before Dependabot's Monday
+run), squash-only merges, auto-merge and deleting head branches; `CODECOV_TOKEN` as a repository secret (the
+organisation secret, 0.3, is for koszullab's repositories); the Pages source (still Jekyll); the trusted publisher
+for `release.yml`; relocking the conda environment (TM-3) and the bioconda recipe (TM-7); deleting the branch
+`js/gifted-dijkstra-t38wx9`.
+
 ## Phase 4: chromosomix
 
-- [ ] **CX-1 Dependabot:** item 1.3.
-- [ ] **CX-2 Widgets.** M, no.
+- [x] **CX-1 Dependabot:** item 1.3. Done in #190.
+- [x] **CX-2 Widgets.** M, no. Done in #190: `npm version` writes the application's version into the Python widget
+  and `CITATION.cff`, and `release.yml` publishes the widget to PyPI by trusted publishing (`chromosomix` 0.22.0,
+  the first release). **#198 took `widgets/r/DESCRIPTION` out of that sync:** it is 0.99.0, as Bioconductor numbers
+  a new package (then 1.0.0 at the next Bioconductor release, 1.1.z in devel), and R-universe builds it
+  (not checked).
   - Have the `version` hook write the application's version into `widgets/python/pyproject.toml` and
     `widgets/r/DESCRIPTION`. Today they read 0.17.0.dev0 and 0.16.0.9000, against 0.21.0. The hook is
     `scripts/changelog-check.mjs`, or a script beside it.
   - Have `release.yml` publish the Python widget to PyPI, by trusted publishing (check that the name
     `chromosomix` is free there), and the R widget to R-universe.
-- [ ] **CX-3 Node 22.12.** S, no. Build with it too, since `engines` names it as the minimum.
-- [ ] **CX-4 Security.** S, no. CodeQL default setup for JavaScript/TypeScript, Python and Actions;
+- [x] **CX-3 Node 22.12.** S, no. Build with it too, since `engines` names it as the minimum. Done in #190.
+- [x] **CX-4 Security.** S, no. Done in #190 but for the CodeQL setting, and **the dependency review was added and
+  removed at the maintainer's request** (the dependency graph API answered 403). CodeQL default setup for
+  JavaScript/TypeScript, Python and Actions;
   dependency review on pull requests.
-- [ ] **CX-5 Metadata.** S, no. `CITATION.cff`, `.editorconfig` and `AGENTS.md`.
+- [x] **CX-5 Metadata.** S, no. Done in #190. `CITATION.cff`, `.editorconfig` and `AGENTS.md`.
   - **`AGENTS.md`** takes CLAUDE.md's rules (the UI gallery, the dev-feature markers, SPECS, the docs,
     the validation notebook). Then CLAUDE.md goes, and `.gitignore` lists it.
   - **The ui-gallery skill** (`.claude/skills/ui-gallery/SKILL.md`, 558 lines) becomes a contributor
@@ -708,31 +836,44 @@ What it already does as the conventions say:
     them. `.claude/skills/` goes.
   - **Commits:** CONTRIBUTING's rule becomes Conventional Commits, keeping the SPECS section in the
     summary: `fix(notebooks): ask again when a download's server fails (§18.10)`.
-- [ ] **CX-6 Community files:** chromosomix keeps its own, since they are specific to the app. They are
+- [x] **CX-6 Community files:** no change. chromosomix keeps its own, since they are specific to the app. They are
   0.1's source.
+
+**Left to the maintainer** (from the session's report): an ORCID in `Authors@R`; subscribing to bioc-devel
+and registering on the Bioconductor support site; deciding where the repository lives for Bioconductor; raising
+the R package's `0.99.z` for each build; CodeQL default setup, the dependency graph, alerts and private
+vulnerability reporting; Zenodo; whether R-universe built the package; the `pypi` environment and pending
+publisher (the first PyPI release went out); publishing the draft GitHub release, if there is one. **Gaps with the
+conventions, for § 19 and § 14:** § 19's dependency review (CX-4) and the R package, which cannot follow the
+application's version. Its install lines need `BiocManager::repositories()`.
 
 ## Phase 5: across repositories
 
 - [x] **X-1 metacooler's `downstream` job** (B.5): hicstuff's and metaTOR's tests, run against each
   metacooler pull request. M, no. Done in #35, allowed to fail (`continue-on-error`).
-- [ ] **X-2 A weekly leg against an upstream's default branch,** allowed to fail: hicstuff and metaTOR
-  against metacooler's, tinymapper against hicstuff's. S, no. Done for hicstuff (#141) and metaTOR
-  (#106); tinymapper's is left.
+- [x] **X-2 A weekly leg against an upstream's default branch,** allowed to fail: hicstuff and metaTOR
+  against metacooler's, tinymapper against hicstuff's. S, no. Done for hicstuff (#141), metaTOR
+  (#106) and tinymapper (#5).
   - metacooler's repository was private when this plan was written (26 November 2026). It was public when
     checked later that day, so the legs against it need no token. If it goes private again, they need a
     GitHub App token that can read it (conventions § 19).
 - [x] **X-3 The sdist contract:** in MC-5. Done in #35: `release.yml` checks for `tests/data` in the sdist.
-- [ ] **X-7 Bring the migrated repositories to chromokit v0.2.2.** S, no. **Pull requests open on
-  5 December, not merged:** [metacooler#44](https://github.com/js2264/metacooler/pull/44),
+- [x] **X-7 Bring the migrated repositories to chromokit v0.2.2.** S, no. **Done, merged on 5 December:**
+  [metacooler#44](https://github.com/js2264/metacooler/pull/44),
   [hicstuff#147](https://github.com/koszullab/hicstuff/pull/147) and
   [metaTOR#111](https://github.com/koszullab/metaTOR/pull/111), each from `uvx copier update --vcs-ref
   v0.2.2`. It swaps the pre-commit's ruff hooks for the locked ruff and removes the pin check from `lint`;
   in metacooler it also removes the CI run from `release.yml` and `workflow_call` from `ci.yml`, which
-  hicstuff (#143) and metaTOR (#110) had already dropped (hicstuff's `release.yml` header takes the template's
-  wording; ci.yml's `workflow_call` and concurrency go). Three things by hand: metacooler's `ty` hook is kept
-  beside the ruff ones; metaTOR's `docs/api/metator.md`, written by the update, is deleted (see 2.T);
+  hicstuff (#143) and metaTOR (#110) had already dropped. Three things by hand: metacooler's `ty` hook is kept
+  beside the ruff ones; metaTOR's `docs/api/metator.md`, written by the update, is deleted (2.T, fix 1);
   `docs/contributing.md` loses a line about the pin in metaTOR and says why CI does not run on the tag in
-  metacooler.
+  metacooler. A Dependabot bump of ruff has not come since, so the first one will show that Lint passes
+  without a second edit.
+- [ ] **X-8 chromokit v0.3.1: the template fixes of 2.T,** then `uvx copier update --vcs-ref v0.3.1` in the
+  repositories that use the template (metacooler, hicstuff, metaTOR, instaGRAAL, chromosight, tinymapper). M, no.
+  Three of the fixes are decisions first: § 19's dependency review (add the workflow, or drop it from § 19),
+  Dependabot's `versioning-strategy` (unverified for uv), and what the auto-merge workflow does without a
+  ruleset. Conventions § 14 also needs a paragraph on release candidates.
 - [ ] **X-4 An end-to-end toy dataset.** L, no. Reads, run through hicstuff, then metaTOR, then
   chromosomix's fixtures. Stored as a release asset, and run weekly.
 - [ ] **X-5 Versioned documentation for the zensical sites.** L, no. A copy per release, `/dev/` and
@@ -755,7 +896,7 @@ What it already does as the conventions say:
     `target`. `sync` writes `src/<package>/_report/`, and `check` verifies it.
   - **Tests, in chromokit:** write a sample report; read its `report.txt` back; run MultiQC on two
     samples' files, and check that their General Statistics rows merge.
-- [ ] **R-1 Logs.** S per repository. **Only a pipeline writes a log file** (conventions § 11); a single
+- [x] **R-1 Logs.** S per repository. **Done in every repository** (chromosomix by decision: see its line). **Only a pipeline writes a log file** (conventions § 11); a single
   command logs to stderr, and a tool with no pipeline writes no log file.
   - **hicstuff:** nothing to add. `hicstuff pipeline` already writes `<prefix>.hicstuff_<date>.log`, with
     the header, and no other command writes one: `digest`, `filter`, `rebin`, `subsample`, `convert`, …
@@ -781,7 +922,9 @@ What it already does as the conventions say:
     replacing tinymapper's own (`yy-mm-dd HH:MM:SS | [INFO] …`). Its `.err` and `_script.txt` follow the
     same name. Soft: scripts that read a log by its old name; a glob on `logs/*.log` still finds it.
   - **chromosomix:** a command line run that chains steps may write `<stem>.chromosomix_<date>.log`
-    beside its outputs; a single command writes none. Optional.
+    beside its outputs; a single command writes none. Optional. **Not done (#190):** `replay` is its only
+    command that chains steps, a log file would add a file to every `--out` directory, which pipelines glob, and
+    § 11's header would contradict SPECS § 23.1 (every file opens with `# chromosomix <version> cli`).
 - [x] **R-2 metaTOR adopts the kit.** S, no. Done in #106.
   - Its template now extends the kit's base, and `report.py` calls the kit's writers.
   - `report.txt` (format 1), `report_mqc.yaml` (id `metator`, the same columns) and the page's content
@@ -806,7 +949,7 @@ What it already does as the conventions say:
     - P(s).
   - **MultiQC's General Statistics:** genomes, contigs, contacts, the inter-genome share.
   - **Dependencies:** jinja2 is new for metacooler, which has pyyaml already.
-- [ ] **R-5 `instagraal-report`.** L, no.
+- [x] **R-5 `instagraal-report`.** L, no. Done in #56, and it runs at the end of every `instagraal-endtoend`.
   - Reads a run's output directory, and runs at the end of `instagraal-endtoend`.
   - **Content:**
     - the mode, and the steps it ran;
@@ -815,7 +958,7 @@ What it already does as the conventions say:
     - the contact maps before and after.
   - **MultiQC's General Statistics:** the N50 before and after, and the scaffolds.
   - **Dependencies:** jinja2 and pyyaml are new for instaGRAAL.
-- [ ] **R-6 `chromosight report`.** L, no.
+- [x] **R-6 `chromosight report`.** L, no. Done in #71, as a rich-click subcommand.
   - A new docopt subcommand. It reads a run's `<prefix>` outputs: `<prefix>.tsv`, and the pileup.
   - **Content:**
     - the pattern, the kernel and its parameters;
@@ -824,10 +967,12 @@ What it already does as the conventions say:
     - the pileup.
   - **MultiQC's General Statistics:** the patterns found.
   - **Dependencies:** jinja2 and pyyaml are new for chromosight.
-- [ ] **R-7 chromosomix.** S, no.
+- [x] **R-7 chromosomix.** S, no. Done in #190: `parent_id`, `parent_name` and `parent_description` in its four
+  MultiQC files, tested with MultiQC 1.35.
   - Its map report stays its own page, written in TypeScript.
   - Optionally, its MultiQC files add `parent_id: chromosomix`.
-- [ ] **R-8 `tinymapper-report`.** L, no.
+- [x] **R-8 `tinymapper-report`.** L, no. Done in #5. The mode is left out of General Statistics (2.T: `write_mqc`
+  turns every value into a number).
   - A second console script, beside `tinymapper`, which is a single command. Every run also writes the
     report at its end.
   - **Content, by mode:**
@@ -855,22 +1000,24 @@ Each of R-2 to R-6, and R-8, also brings:
 
 | Repository | Next release | What users may notice from this plan |
 |---|---|---|
-| chromokit | its next minor | the report kit and the copier template; a repository sees nothing until it syncs or applies them |
-| metacooler | 0.5.0, released (then 0.5.1) | the `docs` extra removed; a report |
+| chromokit | 0.3.0, released; then 0.3.1 (X-8) | the report kit and the copier template; a repository sees nothing until it syncs or applies them |
+| metacooler | 0.5.0, released (then 0.5.1 and 0.6.0) | the `docs` extra removed; a report |
 | hicstuff | 4.1.0, released | a report; the `dev` and `docs` extras removed; new dependency floors; release notes on GitHub; the image built from the wheel, same tags |
-| metaTOR | 2.0.0 | 2.0's own changes, plus: the license declared as `GPL-3.0-or-later`; the `docs` extra removed; image tags `X.Y.Z` added |
-| instaGRAAL | 0.3.0 | the breaking changes of #49 and #53 (in its changelog), and #54's documentation move and removed `docs` extra; from this plan: the `test` and `dev` extras removed, dependency floors, the Python cap reviewed, the log moved and written by `instagraal-endtoend` only, a report, images without the dev tools |
-| chromosight | 1.7.0 | Python ≥ 3.10 declared (≥ 3.6 before); dependency floors; docopt-ng; the documentation on GitHub Pages; a report; no Dockerfile |
-| chromosomix | 0.22.0 | the widgets on PyPI and R-universe |
-| tinymapper | 0.15.0 | conda-lock no longer installed with it; the `dev` extra removed; the log renamed; a report; a single release workflow, which checks the tag; documentation |
+| metaTOR | 2.0.0, not for now | 2.0's own changes, plus: the license declared as `GPL-3.0-or-later`; the `docs` extra removed; image tags `X.Y.Z` added |
+| instaGRAAL | 0.3.0, not cut: 0.3.0rc1 first, after #58 | the breaking changes of #49 and #53 (in its changelog), and #54's documentation move and removed `docs` extra; from this plan: the `test` and `dev` extras removed, dependency floors, the Python cap reviewed, the log moved and written by `instagraal-endtoend` only, a report, images without the dev tools |
+| chromosight | 1.7.0, released | Python ≥ 3.10 declared (≥ 3.6 before); dependency floors; rich-click, so usage errors exit with 2 and shortened options are refused; the documentation on GitHub Pages; a report; no Dockerfile |
+| chromosomix | 0.22.0, released | the widget on PyPI and npm; the R package numbered 0.99.0, for Bioconductor |
+| tinymapper | 0.15.0, released, then 0.15.1 | conda-lock no longer installed with it; the `dev` extra removed; the log renamed; a report; a single release workflow, which checks the tag; documentation |
 
 With one pull request per repository, each repository's logs and report ship in the release above.
 
 The order of releases:
-- chromokit releases first, with the kit and the template (done: v0.2.0, v0.2.1, v0.2.2).
-- metacooler releases next (done: 0.5.0, 0.5.1).
+- chromokit releases first, with the kit and the template (done: v0.2.0, v0.2.1, v0.2.2, v0.3.0).
+- metacooler releases next (done: 0.5.0, 0.5.1, 0.6.0).
 - hicstuff and metaTOR follow (hicstuff 4.1.0 done; metaTOR 2.0.0 not cut, and not for now).
-- instaGRAAL and chromosight do not depend on the others.
+- instaGRAAL, chromosight, tinymapper and chromosomix do not depend on the others (done: chromosight 1.7.0,
+  tinymapper 0.15.0 and 0.15.1, chromosomix 0.22.0). instaGRAAL 0.3.0 is the one that waits, and metaTOR's
+  `scaffold` extra waits for it.
 - Bioconda follows every release whose run dependencies changed.
 
 ## What users may notice
@@ -881,7 +1028,7 @@ The order of releases:
 | Published extras removed: `hicstuff[dev,docs]`, `instagraal[test,dev]` (its `docs` extra went in #54), `metator[docs]`, `metacooler[docs]`, `tinymapper[dev]` | 5 | Anyone installing with one: pip and uv warn that it does not exist, then install the package without the tools | **Yes:** keep them for one more minor release, as deprecated |
 | Read the Docs deleted; the documentation on GitHub Pages | chromosight; instaGRAAL, in #54 | Links to `*.readthedocs.io`, in papers, pages and old READMEs on PyPI, stop working | **Yes,** by keeping the projects; deleting them is your decision |
 | Build rewritten: setup.py → hatchling (chromosight), setuptools → hatchling (hicstuff), `src/` layout (chromosight) | 2 | A user, only if a file drops out of the wheel, which the snapshot (A) shows. Building from a checkout with `python setup.py …` stops working; `pip install .` works | **Yes,** except the end of `python setup.py …`, which comes with removing `setup.py` |
-| docopt → docopt-ng | chromosight | No one expected (same module, same parsing). Checked with the `--help` snapshot and the tests | **Yes:** optional, though docopt itself may stop working on a future Python |
+| docopt → rich-click | chromosight | Scripts that rely on exit status 1 for a usage error (now 2), on shortened options (now refused), or on the text of the help and error messages (coloured when `GITHUB_ACTIONS`, `FORCE_COLOR` or `PY_COLORS` is set; `NO_COLOR=1` turns it off) | **Yes:** the plan said docopt-ng, which changes nothing; released as 1.7.0, with the changes in the changelog |
 | `py.typed` added | hicstuff, metaTOR (optional) | Projects that type-check their calls into these packages get new diagnostics | **Yes:** add it only once the public API is annotated |
 | instaGRAAL's log: from `instagraal-<date>.log` in the working directory, written by every command, to `<sample>.instagraal_<date>.log` in the output directory, written by `instagraal-endtoend` only | instaGRAAL | Scripts that read the log where it was, and anyone who relied on a log from a single command (`instagraal`, `instagraal-polish`, …), which now logs to stderr. hicstuff's and metaTOR's logs already follow the convention; metacooler and chromosight write none, as they have no pipeline | **No,** if its logs are to follow the convention |
 | Reports: new `report` commands and files; metaTOR's page restyled on the kit | all | Readers see new pages. metaTOR's numbers, its `report.txt` and its MultiQC columns are unchanged | Nothing breaks: these are additions |
