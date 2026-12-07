@@ -13,7 +13,7 @@ prompt as the first message. Every session reads the plan itself, from `koszulla
 | 2 | metacooler | js2264/metacooler, js2264/chromokit (also pushed to), koszullab/hicstuff, koszullab/metaTOR | chromokit's release is tagged |
 | 3 | hicstuff | koszullab/hicstuff, js2264/chromokit, js2264/metacooler | session 2's chromokit fixes, if any, are released. **Done on 1 December** (#141; 4.1.0 released) |
 | 4 | metaTOR | koszullab/metaTOR, js2264/chromokit, js2264/metacooler | as 3. **Done on 1 December** (#106, #108; 2.0.0 not cut) |
-| 5 | instaGRAAL | koszullab/instaGRAAL, js2264/chromokit | **Done on 6 December** (#56; 0.3.0 not cut: #58 is open). It found ten template fixes (MIGRATION.md, 2.T) |
+| 5 | instaGRAAL | koszullab/instaGRAAL, js2264/chromokit | **Done on 6 December** (#56 and #58; 0.3.0 released the same day). It found ten template fixes (MIGRATION.md, 2.T) |
 | 6 | chromosight | koszullab/chromosight, js2264/chromokit | **Done on 6 December** (#71; 1.7.0 released). It found nine template fixes (2.T) |
 | 7 | tinymapper | js2264/tinyMapper, js2264/chromokit, koszullab/hicstuff | **Done on 6 December** (#5, #10; 0.15.0 and 0.15.1 released). It found nine template fixes (2.T) |
 | 8 | chromosomix | js2264/chromosomix | **Done on 6 December** (#190, then #197 and #198; 0.22.0 released). It does not use the template |
