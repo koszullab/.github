@@ -34,30 +34,30 @@ to 4, its log and report items (R-1 to R-8), and its cross-repository jobs (X-1,
 too, before them, holding the report kit (R-0) and the template (2.T). The phases list what goes in each
 pull request; "Order" says how the pull requests land.
 
-## Status, 7 December 2026
+## Status, 8 December 2026
 
-Checked on 7 December against the repositories' heads and tags, PyPI, npm, ghcr.io and bioconda's
-repodata, and, for chromokit, metacooler, hicstuff and metaTOR, the GitHub API (open pull requests and the
-checks on the heads). **The maintainer's word, 7 December:** instaGRAAL 0.3.0 and metaTOR's follow-up are
-merged; the Codecov token is an organisation secret; every package has a trusted publisher on PyPI; every
-site builds from GitHub Actions; no ruleset is wanted. What the pull requests of instaGRAAL, chromosight,
-tinymapper and chromosomix hold, and what was left to the maintainer, comes from the final reports of the
-sessions that made them. **Not checked:** CI on the heads of those four repositories, their open pull
-requests and GitHub releases, R-universe and Bioconductor (not reachable), the settings of every repository
-but metacooler, hicstuff, metaTOR, chromokit and `.github`, and Zenodo.
+Checked on 8 December against the repositories' heads and tags, PyPI, npm, ghcr.io, bioconda's repodata and
+bioconda-recipes (its recipes, and the branches of its bot), and, for chromokit, metacooler, hicstuff and
+metaTOR, the GitHub API (open pull requests and the checks on the heads). The GitHub pages of instaGRAAL,
+chromosight, tinymapper and chromosomix (releases, Actions, open pull requests) were read on 7 December.
+**The maintainer's word, 7 December:** the Codecov token is an organisation secret; every package has a
+trusted publisher on PyPI; every site builds from GitHub Actions; no ruleset is wanted. What was left to the
+maintainer comes from the final reports of the sessions. **Not checked:** CI on the heads of instaGRAAL,
+chromosight, tinymapper and chromosomix since 7 December, R-universe (not reachable), the settings of every
+repository but metacooler, hicstuff, metaTOR, chromokit and `.github`, and Zenodo.
 
 | Step | State |
 |---|---|
 | `.github` repositories (0.1) | Done |
 | chromokit: the report kit (R-0) and the template (2.T) | v0.2.0 and v0.2.1 (26 November), v0.2.2 (5 December) and **v0.3.0** (6 December, #6: release candidates, `X.Y.ZrcN`). **The fixes that sessions 5 to 7 found in the template are not made:** v0.3.0 has none of them (2.T, X-8). Nothing on `main` since v0.3.0; Dependabot's #3 and #4 (lucide-static, simple-icons) are open |
-| metacooler (MC-1 to MC-6, R-1, R-4, X-1, X-7) | Done and released: 0.5.0, 0.5.1 and **0.6.0** (6 December, #45: dendrograms), on PyPI and GitHub. X-7 merged (#44). Nothing on `devel` since 0.6.0, and no pull request open. Bioconda has 0.5.1. Open: MC-5's Zenodo step |
-| hicstuff (HS-1 to HS-6, R-1, R-3, X-2, X-7) | Done. 4.1.0 is on PyPI, ghcr.io and bioconda. Two commits on `master` since the tag (X-7's #147 and a Dependabot group, #145): nothing that needs a release. Two Dependabot pull requests are open (#144, #146); the head's checks are green |
-| metaTOR (MT-1 to MT-5, R-1, R-2, X-2, X-7) | #106, #108, #110 and X-7 (#111) merged; **#112** on 6 December (the dendrograms are stored, `metator scaffold` runs instaGRAAL's refine); then, on 7 December, **#113** (breaking: Python ≥ 3.11, NumPy ≥ 2, pandas ≥ 2.2.2, SciPy ≥ 1.13; `instagraal>=0.3.0` is a dependency, no longer the `scaffold` extra, and `pipeline` scaffolds by default; the lock takes filelock 4.3.3, which fixes the Dependabot alert) and **#114** (an end-to-end CI job from reads and from pairs; the docs make the map with `hicstuff -m cutsite -a bwa`, from PyPI alone). No pull request open; the head's checks are green. **2.0.0 is not cut, at the maintainer's wish** (the latest tag, and PyPI, are at 1.4.0; `## Unreleased` holds 2.0's changelog). **Decided: the single commands keep their log files** (R-1). Open: MT-7, which waits for 2.0.0 and now also for an instaGRAAL recipe |
-| instaGRAAL (IG-1 to IG-5, R-1, R-5) | **#56 and #58 merged. 0.3.0 released** on 6 December: `0.3.0rc1` (18:56 UTC, the first use of v0.3.0's candidates) then `0.3.0` (19:30), `ab31a49`, on PyPI, tagged `v0.3.0`, and on ghcr.io (`0.3.0`, `latest`, which is the same image, and the CUDA variants 11.8.0, 12.4.1, 12.8.1 and 13.2.1). Not checked: its GitHub release. Bioconda has no recipe, and metaTOR 2.0's will need one |
-| chromosight (CS-1 to CS-7, R-1, R-6) | **#71 merged** and **1.7.0 released** on PyPI (6 December). Bioconda still has 1.6.3: its recipe is a draft in #71's description |
-| tinymapper (TM-1 to TM-6, R-1, R-8, X-2) | **#5 and #10 merged**, **0.15.0 and 0.15.1 released** on PyPI (6 December). The conda lock still pins 0.14.25 (TM-3), and the bioconda recipe is a draft in #5's description (TM-7) |
-| chromosomix (CX-1 to CX-6, R-1, R-7) | **#190 (5 December), #197 and #198 merged. 0.22.0 released** (6 December) on npm, PyPI (the widget's first release) and ghcr.io. The R package is numbered 0.99.0, for Bioconductor, and nothing is submitted there |
-| 1.1 bioconda | Done for metacooler (0.5.1; 0.6.0 is not there yet) and hicstuff (4.1.0). chromosight has 1.6.3 and metaTOR 1.3.10. instaGRAAL, tinymapper and chromosomix have no recipe; metaTOR 2.0's needs instaGRAAL's first (MT-7) |
+| metacooler (MC-1 to MC-6, R-1, R-4, X-1, X-7) | Done and released: 0.5.0, 0.5.1 and **0.6.0** (6 December, #45: dendrograms), on PyPI and GitHub. X-7 merged (#44). Since 0.6.0, README tweaks only. **Bioconda has 0.5.1:** BiocondaBot's update to 0.6.0 (bioconda-recipes#72901) builds as it is, and B.6's recipe also aligns two floors. Its `pyyaml>=6.0.4` cannot be followed: conda-forge has 6.0.3 (X-8, fix 13). Open: MC-5's Zenodo step |
+| hicstuff (HS-1 to HS-6, R-1, R-3, X-2, X-7) | Done. 4.1.0 is on PyPI, ghcr.io and bioconda. **#148 merged on 8 December**, outside this plan: `pipeline` and `cutsite` infer the enzymes without `-e` (breaking), `hicstuff enzyme`, `cutsite -m single`, `cutsite` 60 times faster, and a new dependency, `isal>=1.5.1`; a map stores its enzymes in its metadata, which metaTOR's #116 reads. **Unreleased:** its changelog has *Breaking changes*, so the next release is 5.0.0, and its bioconda recipe must add `python-isal >=1.5.1`, which the bot's update will not. Dependabot's #144 and #146 are open; the head's checks are green |
+| metaTOR (MT-1 to MT-5, R-1, R-2, X-2, X-7) | #106, #108, #110 and X-7 (#111) merged; #112 on 6 December (the dendrograms are stored, `metator scaffold` runs instaGRAAL's refine); on 7 December **#113** (breaking: Python ≥ 3.11, NumPy ≥ 2, pandas ≥ 2.2.2, SciPy ≥ 1.13; `instagraal>=0.3.0` is a dependency, no longer the `scaffold` extra, and `pipeline` scaffolds by default; the lock takes filelock 4.3.3, which fixes the Dependabot alert), **#114** (an end-to-end CI job; the docs make the map with `hicstuff -m cutsite -a bwa`, from PyPI alone), **#115** (the report shows the dendrograms and the scaffolds) and 17179b2 (the documentation's URL is `/metaTOR/`: `/metator/`, the `docs_url` of `.copier-answers.yml`, is a 404; 2.T, fix 2). **#116 is open:** a run takes the enzymes from the map's metadata, which hicstuff writes since #148. The head's checks are green. **2.0.0 is not cut, at the maintainer's wish** (the latest tag, and PyPI, are at 1.4.0; `## Unreleased` holds 2.0's changelog). **Decided: the single commands keep their log files** (R-1). Open: MT-7, which waits for 2.0.0 and for an instaGRAAL recipe |
+| instaGRAAL (IG-1 to IG-5, R-1, R-5) | **#56 and #58 merged. 0.3.0 released** on 6 December: `0.3.0rc1` (18:56 UTC, the first use of v0.3.0's candidates) then `0.3.0` (19:30), on PyPI, as a GitHub release (Latest; the candidate has none, as designed), tagged `v0.3.0`, and on ghcr.io (`0.3.0`, `latest`, which is the same image, and the CUDA variants 11.8.0, 12.4.1, 12.8.1 and 13.2.1). A docs fix on `master` since (5e8e41a). Open: #55, an outside contributor's fix of `instagraal-post` (since 27 November), and Dependabot's #57. Bioconda has no recipe, and metaTOR 2.0's will need one |
+| chromosight (CS-1 to CS-7, R-1, R-6) | **#71 merged** and **1.7.0 released** on 6 December, on PyPI and as a GitHub release. **Bioconda has 1.6.3:** BiocondaBot's update to 1.7.0 (bioconda-recipes#72903) changes only the version and the checksum, so it keeps docopt, lacks hatchling, rich-click, click, jinja2, pyyaml and pandas, and says Python ≥ 3.6 and the Artistic license (chromosight has been MIT since 2020): its recipe is to be replaced by B.6's. Open: Dependabot's #72; three of Dependabot's security updates failed on 6 December (filelock, wcmatch, Pillow; not looked into) |
+| tinymapper (TM-1 to TM-6, R-1, R-8, X-2) | **#5 and #10 merged**, **0.15.0 and 0.15.1 released** on 6 December, on PyPI and as GitHub releases. The conda lock still pins 0.14.25 (TM-3), and the bioconda recipe is a draft in #5's description (TM-7). Open: Dependabot's #6 and #9 |
+| chromosomix (CX-1 to CX-6, R-1, R-7) | **#190 (5 December), #197 and #198 merged. 0.22.0 released** (6 December) on npm, PyPI (the widget's first release), ghcr.io and GitHub (the tag's release page; the list of releases still showed 0.21.0 as Latest on 7 December). **#199 merged on 8 December** (the R widget reads a map under a Windows short name), unreleased. The R package is numbered 0.99.0 and is not on Bioconductor; R-universe was not reachable. Open: Dependabot's #192 to #196, majors among them (electron 43 → 45, vite 6 → 8, @vitest/coverage-v8 3 → 5, @types/node 24 → 26) |
+| 1.1 bioconda | Done for metacooler (0.5.1) and hicstuff (4.1.0). **BiocondaBot opened the updates of metacooler (0.6.0, bioconda-recipes#72901) and chromosight (1.7.0, bioconda-recipes#72903)**; chromosight's cannot build as it is (B.6). metaTOR has 1.3.10. instaGRAAL, tinymapper and chromosomix have no recipe; metaTOR 2.0's needs instaGRAAL's first (MT-7) |
 | X-7 the migrated repositories to chromokit v0.2.2 | Done: metacooler#44, hicstuff#147 and metaTOR#111 merged on 5 December |
 
 **Lessons of sessions 5 to 7,** all in 2.T and X-8 unless said here:
@@ -69,20 +69,32 @@ but metacooler, hicstuff, metaTOR, chromokit and `.github`, and Zenodo.
   stays, so X-8 settles what the template's workflow does there (2.T, fix 14). See 0.2.
 - **Squash merges break `.git-blame-ignore-revs`** when a pull request holds a reformatting commit that the
   file names: chromosight's #71 was squash-merged, and the commit it names no longer exists on master.
+- **BiocondaBot's updates change only the version and the checksum.** Bioconda's documentation says so: the
+  auto-updater "does not yet know how to monitor changed dependencies". A release that changes its build or
+  its dependencies needs its recipe edited before the bot's pull request merges: chromosight 1.7.0, and
+  hicstuff's next (`python-isal`).
+- **Dependabot raises runtime floors** (X-8, fix 13): metacooler's #38 and #40 (30 November) raised pyfaidx,
+  pyyaml and hatchling, with no reason, before 0.5.1. pyyaml 6.0.4 is not on conda-forge, so metacooler's
+  recipe cannot follow its metadata.
 
 **Next,** in this order:
-1. **Conda** is the one place where releases are not followed through: send recipes for chromosight 1.7.0,
-   tinymapper 0.15.1 (relock its environment first, TM-3) and instaGRAAL 0.3.0 (1.1), and bring metacooler to
-   0.6.0 (bioconda has 0.5.1). metaTOR 2.0's recipe (MT-7) comes after instaGRAAL's.
-2. **X-8:** chromokit v0.3.1 with the template fixes, then `copier update` in the six repositories. Three
+1. **Bioconda, in bioconda-recipes:** chromosight 1.7.0, whose recipe in the bot's #72903 is to be replaced by
+   B.6's (or a pull request of yours supersedes it); metacooler 0.6.0, whose #72901 builds as it is (B.6
+   aligns two floors). Then tinymapper 0.15.1 (relock its environment first, TM-3; TM-7) and instaGRAAL 0.3.0
+   (1.1). metaTOR 2.0's recipe (MT-7) comes after instaGRAAL's.
+2. **Pull requests that wait for a person:** instaGRAAL's #55, an outside contributor's since 27 November,
+   and metaTOR's #116. Then Dependabot's: chromokit #3 and #4, hicstuff #144 and #146, instaGRAAL #57,
+   chromosight #72, tinyMapper #6 and #9, and chromosomix #192 to #196, majors among them.
+3. **X-8:** chromokit v0.3.1 with the template fixes, then `copier update` in the six repositories. Three
    decisions come first: § 19's dependency review, Dependabot's `versioning-strategy`, and what the
    auto-merge workflow does in a repository with no ruleset.
-3. **The maintainer's settings that are not reported done:** CodeQL default setup and private vulnerability
+4. **The maintainer's settings that are not reported done:** CodeQL default setup and private vulnerability
    reporting (0.2); deleting the Read the Docs projects (1.4); Zenodo (MC-5); deleting the `PYPI_TOKEN`
    secrets that trusted publishing replaces; chromosight's `no-changelog` label and About homepage;
    chromosomix's Bioconductor items. Done on 7 December: 0.3, the Pages sources, the trusted publishers.
-4. **When you decide:** metaTOR 2.0.0 (`bump` on `master`, which already holds it).
-5. **Left to wait:** MT-7; X-4 to X-6, which are optional.
+5. **Releases, when you decide:** metaTOR 2.0.0 (`master` holds it); hicstuff 5.0.0 (#148; its recipe then
+   needs `python-isal`); chromosomix 0.22.1 (#199).
+6. **Left to wait:** MT-7; X-4 to X-6, which are optional.
 
 ## Ground rules
 
@@ -230,9 +242,15 @@ Each pull request is made in a session of its own, in the same steps. chromosomi
   - Recipe: `noarch: python`. The run dependencies are those of `pyproject.toml`: cooler, h5py, numpy,
     pandas, rich-click, rich, pyfaidx, matplotlib, scipy, click, pyyaml, pyarrow. Tests: `metacooler --help`
     and the import.
-  - **hicstuff's recipe:** done by the maintainer, bioconda has 4.1.0 (6 December). metaTOR's for 2.0 is
-    MT-7; tinymapper's is TM-7, and chromosight's (bioconda has 1.6.3; the recipe for 1.7.0 is a draft in #71's
-    description, with a blank sha256) has no item of its own.
+  - **hicstuff's recipe:** done by the maintainer, bioconda has 4.1.0 (6 December). Its next release (#148)
+    adds `isal>=1.5.1`, which conda-forge names `python-isal`: the bot's update will not add it. metaTOR's for
+    2.0 is MT-7; tinymapper's is TM-7.
+  - **chromosight's and metacooler's updates (7 December):** BiocondaBot opened bioconda-recipes#72903
+    (chromosight 1.7.0) and #72901 (metacooler 0.6.0), with the version and the checksum only. chromosight's
+    can neither build nor run as it is; metacooler's can. B.6 has both recipes, checked against the sdists'
+    metadata: every floor is the package's own, but metacooler's pyyaml, and exists on conda-forge or
+    bioconda. Their tests ran under uv on Python 3.10 and 3.13; neither was built with conda-build. B.6
+    supersedes the draft in chromosight's #71.
   - **instaGRAAL's recipe (new on 7 December):** metaTOR 2.0 depends on `instagraal>=0.3.0` (#113), so
     MT-7 needs a recipe for instaGRAAL first, and bioconda has none. `noarch: python`, the run dependencies of
     its `pyproject.toml`; pycuda is the `gpu` extra, so the recipe leaves it out, as `pip install instagraal`
@@ -501,7 +519,8 @@ instaGRAAL's #58, and from X-7 in metaTOR. A few were checked in chromokit's `ma
   1. `docs/api/<package>.md` is written by every `copier copy` and `update` in a repository whose API pages
      are per module (it is in `_skip_if_exists`, which skips only a file that exists): metaTOR in X-7 and
      instaGRAAL in #56 and #58 each deleted it by hand.
-  2. `docs_url`'s default lowercases the repository's name: instaGRAAL's `/instagraal/` is a 404.
+  2. `docs_url`'s default lowercases the repository's name: instaGRAAL's `/instagraal/` is a 404, and so was
+     metaTOR's `/metator/`, in twelve files, which 17179b2 fixed by hand (7 December).
   3. `maintainers: []` makes the authors the maintainers, and `site_author` and `copyright` come from the first
      author (chromosight's holder is the laboratory).
   4. The formats page says every command writes a log, which § 11 leaves to the pipeline; for `cli: scripts`
@@ -536,7 +555,10 @@ instaGRAAL's #58, and from X-7 in metaTOR. A few were checked in chromokit's `ma
   13. **Dependabot's `versioning-strategy`.** The template sets none, so a uv update can raise a `>=` floor of
       `pyproject.toml` (tinyMapper's #7). #10 added `increase-if-necessary` there, and whether uv's updater
       honours it is unverified (dependabot-core#12162 says it does not). If it does not, `dependabot-automerge.yml`
-      could leave out the pull requests that change `pyproject.toml`.
+      could leave out the pull requests that change `pyproject.toml`. metacooler's #38 and #40 raised the
+      floors of pyfaidx (whose comment still gives 0.7.2.2's reason), pyyaml and hatchling before 0.5.1, and
+      `pyyaml>=6.0.4` is not on conda-forge, so its bioconda recipe cannot follow it (1.1). Restore the floors
+      in metacooler's next release.
   14. **Auto-merge without a ruleset.** The workflow says `gh pr merge --auto` fails without one, and in
       tinyMapper it merged at once. **The maintainer wants no ruleset (7 December)**, so "ruleset first" is
       out. Either the template asks whether the repository has one and ships `dependabot-automerge.yml` only
@@ -728,7 +750,8 @@ URL.
 
 **Left to the maintainer** (from the session's report; the Pages source, the trusted publisher, `CODECOV_TOKEN`
 and the decision against a ruleset are done, 7 December): CodeQL default setup (the workflow is deleted); the
-`no-changelog` label; the About homepage; delete the Read the Docs project (1.4); the bioconda recipe. **Known bugs, not fixed, as ground rule 2 asks:** q-values are NaN when one pair of a run lacks a
+`no-changelog` label; the About homepage; delete the Read the Docs project (1.4); the bioconda recipe (B.6, in
+place of the bot's in bioconda-recipes#72903). **Known bugs, not fixed, as ground rule 2 asks:** q-values are NaN when one pair of a run lacks a
 p-value, and pairs that cannot be placed are written with float bins. The squash merge broke
 `.git-blame-ignore-revs` (see Status).
 
@@ -1022,11 +1045,11 @@ Each of R-2 to R-6, and R-8, also brings:
 |---|---|---|
 | chromokit | 0.3.0, released; then 0.3.1 (X-8) | the report kit and the copier template; a repository sees nothing until it syncs or applies them |
 | metacooler | 0.5.0, released (then 0.5.1 and 0.6.0) | the `docs` extra removed; a report |
-| hicstuff | 4.1.0, released | a report; the `dev` and `docs` extras removed; new dependency floors; release notes on GitHub; the image built from the wheel, same tags |
+| hicstuff | 4.1.0, released; `master` holds 5.0.0's breaking changes (#148, outside this plan) | a report; the `dev` and `docs` extras removed; new dependency floors; release notes on GitHub; the image built from the wheel, same tags |
 | metaTOR | 2.0.0, not for now (`master` holds it) | 2.0's own changes, plus: the license declared as `GPL-3.0-or-later`; the `docs` extra removed; image tags `X.Y.Z` added; Python ≥ 3.11 and NumPy ≥ 2; instaGRAAL installed with it (#113) |
 | instaGRAAL | 0.3.0, released (0.3.0rc1 first) | the breaking changes of #49 and #53 (in its changelog), and #54's documentation move and removed `docs` extra; from this plan: the `test` and `dev` extras removed, dependency floors, the Python cap lifted (3.10 to 3.14), the log moved and written by `instagraal-endtoend` only, a report, images without the dev tools |
 | chromosight | 1.7.0, released | Python ≥ 3.10 declared (≥ 3.6 before); dependency floors; rich-click, so usage errors exit with 2 and shortened options are refused; the documentation on GitHub Pages; a report; no Dockerfile |
-| chromosomix | 0.22.0, released | the widget on PyPI and npm; the R package numbered 0.99.0, for Bioconductor |
+| chromosomix | 0.22.0, released (#199 since) | the widget on PyPI and npm; the R package numbered 0.99.0, for Bioconductor |
 | tinymapper | 0.15.0, released, then 0.15.1 | conda-lock no longer installed with it; the `dev` extra removed; the log renamed; a report; a single release workflow, which checks the tag; documentation |
 
 With one pull request per repository, each repository's logs and report ship in the release above.
@@ -1247,4 +1270,146 @@ Done in #54: its `docker.yml` is the reference for images in several variants (c
         working-directory: downstream
         # --no-sync: plain `uv run` would put the locked metacooler back.
         run: uv run --no-sync pytest -q --no-cov
+```
+
+### B.6 The bioconda recipes of chromosight 1.7.0 and metacooler 0.6.0
+
+Each replaces `recipes/<name>/meta.yaml` in bioconda-recipes, on the bot's branch (`bump/chromosight`,
+`bump/metacooler`) for a member of bioconda, or in a pull request that supersedes the bot's. The checksums
+are PyPI's. Once the checks pass, `@BiocondaBot please add label` asks for a review.
+
+chromosight, in place of bioconda-recipes#72903's:
+
+```yaml
+{% set name = "chromosight" %}
+{% set version = "1.7.0" %}
+
+package:
+  name: "{{ name|lower }}"
+  version: "{{ version }}"
+
+source:
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: bf0b58510252fff5a4258505b090c50ce21aed418b3c378f389a25693b067c27
+
+build:
+  number: 0
+  noarch: python
+  script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation --no-cache-dir -vvv
+  entry_points:
+    - chromosight = chromosight.cli.chromosight:cli
+  run_exports:
+    - {{ pin_subpackage(name, max_pin="x") }}
+
+requirements:
+  host:
+    - python >=3.10
+    - hatchling >=1.27
+    - pip
+  run:
+    - python >=3.10
+    - click >=8.0
+    - cooler >=0.8.2
+    - jinja2 >=3.1
+    - jsonschema >=3.1
+    - matplotlib-base >=3.5
+    - numpy >=1.21.2
+    - pandas >=1.3.3
+    - pyyaml >=6.0
+    - rich-click >=1.9
+    - scikit-learn >=1.0.2
+    - scipy >=1.7.2
+
+test:
+  imports:
+    - chromosight
+    - chromosight.cli
+    - chromosight.kernels
+    - chromosight.utils
+  commands:
+    - chromosight --help
+    - chromosight report --help
+
+about:
+  home: https://github.com/koszullab/chromosight
+  summary: Detect loops (and other patterns) in Hi-C contact maps.
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  doc_url: https://koszullab.github.io/chromosight/
+  dev_url: https://github.com/koszullab/chromosight
+
+extra:
+  identifiers:
+    - doi:10.1038/s41467-020-19562-7
+  recipe-maintainers:
+    - cmdoret
+    - js2264
+```
+
+metacooler, in place of bioconda-recipes#72901's, which builds as it is: this one also brings `hatchling` and
+`pyfaidx` to 0.6.0's floors.
+
+```yaml
+{% set name = "metacooler" %}
+{% set version = "0.6.0" %}
+
+package:
+  name: {{ name }}
+  version: {{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: 18bc833444a9fdbc2fde7634067baedfcb772e7f7a8e1449dc0910fdc02a3ff0
+
+build:
+  number: 0
+  noarch: python
+  script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vvv
+  entry_points:
+    - metacooler = metacooler.cli.main:cli
+  run_exports:
+    - {{ pin_subpackage(name, max_pin="x.x") }}
+
+requirements:
+  host:
+    - python >=3.10
+    - hatchling >=1.33.0
+    - pip
+  run:
+    - python >=3.10
+    - cooler >=0.10
+    - h5py >=3.8
+    - numpy >=1.24
+    - pandas >=2.0
+    - rich-click >=1.9
+    - rich >=13
+    - pyfaidx >=0.9.2.4
+    - matplotlib-base >=3.7
+    - scipy >=1.10
+    - click >=8.1
+    # metacooler's metadata asks for pyyaml>=6.0.4, which conda-forge does not
+    # have yet (its latest is 6.0.3). 6.0 was metacooler's floor until a
+    # Dependabot update raised it, and the 0.5.1 package uses it too.
+    - pyyaml >=6.0
+    - pyarrow >=13
+    - jinja2 >=3.1
+
+test:
+  imports:
+    - metacooler
+  commands:
+    - metacooler --help
+
+about:
+  home: https://github.com/js2264/metacooler
+  summary: Hi-C contact maps for metagenomes, an extension of the cooler format.
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  doc_url: https://js2264.github.io/metacooler/
+
+extra:
+  recipe-maintainers:
+    - js2264
 ```
