@@ -317,10 +317,14 @@ References: hicstuff's and metaTOR's `.github/dependabot.yml` and `dependabot-au
 identical.
 
 - **`uv`, weekly.** Minor and patch updates are grouped into one pull request, which merges itself once
-  the required checks pass. Major updates come one per pull request, for review.
+  the checks that a ruleset requires pass (§ 16). Without such a ruleset, `gh pr merge --auto` would merge
+  it at once, before CI, so it waits for a review. Major updates come one per pull request, for review.
+- **The floors stay:** `versioning-strategy: increase-if-necessary`. The lock moves, and a requirement
+  changes only when a release falls outside it. (Dependabot's default raises the floors whenever the
+  description in `pyproject.toml` differs from the summary on PyPI.)
 - **`github-actions`, weekly**, grouped into one pull request.
 - **`docker`, weekly**, where a Dockerfile exists.
-- **Dependabot alerts and security updates** are on.
+- **Dependabot alerts and security updates** are on, and so is the dependency graph they read (§ 19).
 - **The weekly `bounds` run is the early warning** for upstream releases that land between two lock
   updates.
 
@@ -700,7 +704,8 @@ instaGRAAL's `docker.yml` for images in several variants.
   - tests, covering at least 80 % of the changed lines;
   - `docs/cli.md`, for any command-line change;
   - the bioconda recipe, for any change to runtime dependencies.
-- **A ruleset protects the default branch:**
+- **A ruleset protects the default branch,** where the repository has one. Without one, nothing merges
+  by itself (§ 7). The ruleset:
   - a pull request is required;
   - `lint`, the stable legs of `test` and the docs build are required checks;
   - force pushes are blocked;
@@ -752,7 +757,9 @@ instaGRAAL's `docker.yml` for images in several variants.
 
 - **CodeQL default setup**, for Python, for JavaScript/TypeScript where the repository has any, and for
   GitHub Actions.
-- **`actions/dependency-review-action`** on pull requests.
+- **`actions/dependency-review-action`** on pull requests (`dependency-review.yml`). It reads the
+  **dependency graph**, which is on (Settings, Advanced Security): where it is off, GitHub's API answers
+  403 and the check fails.
 - **Private vulnerability reporting** is on, and the security policy (§ 17) points to it.
 - **Secrets:**
   - no PyPI token anywhere (trusted publishing);

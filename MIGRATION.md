@@ -60,13 +60,25 @@ repository but metacooler, hicstuff, metaTOR, chromokit and `.github`, and Zenod
 | 1.1 bioconda | Done for metacooler (0.5.1) and hicstuff (4.1.0). **BiocondaBot opened the updates of metacooler (0.6.0, bioconda-recipes#72901) and chromosight (1.7.0, bioconda-recipes#72903)**; chromosight's cannot build as it is (B.6). metaTOR has 1.3.10. instaGRAAL, tinymapper and chromosomix have no recipe; metaTOR 2.0's needs instaGRAAL's first (MT-7) |
 | X-7 the migrated repositories to chromokit v0.2.2 | Done: metacooler#44, hicstuff#147 and metaTOR#111 merged on 5 December |
 
+**Since 8 December,** checked on 10 December (heads, tags and PyPI; the GitHub API for metacooler,
+hicstuff, metaTOR and chromokit):
+- **metacooler 0.7.0** (PyPI, 10 December): #46 (links, scaffolds, marker genes and lineages in groups of
+  their own), #47 (`--genomes`, `--contigs`, `--filter`) and #51 (the contigs' sequences in the map). Its
+  floors of pyfaidx, pyyaml and hatchling are still the raised ones (2.T, fix 13). Dependabot's #49 (the
+  lock alone) merged itself on 9 December, nine seconds after its last required check passed.
+- hicstuff #149 (HinfI beside DpnII in Arima libraries); metaTOR #116 (the enzymes from the map), #117
+  and #118; chromosomix #200 to #205. Nothing new in instaGRAAL, chromosight, tinymapper or chromokit's
+  `main`.
+- **X-8's three decisions are taken** (2.T, 12 to 14). chromokit's branch `js/chromokit-v0.3.1` makes
+  them, as v0.3.1; no pull request is open for it.
+
 **Lessons of sessions 5 to 7,** all in 2.T and X-8 unless said here:
 - **Dependabot's auto-merge merges at once in a repository without a ruleset.** `gh pr merge --auto` has no
   required check to wait for: tinyMapper's #7 merged 18 seconds after #5, before any CI ran, raised the
   floors of pydantic, pyyaml and rich-click and brought ruff 0.17, which turned Lint red, and 0.15.0 was cut
   on top of it. 0.15.1 (#10) restored the floors. metacooler, hicstuff and metaTOR each have one ruleset and
-  allow auto-merge; the others have none, and **the maintainer does not want one (7 December)**. The risk
-  stays, so X-8 settles what the template's workflow does there (2.T, fix 14). See 0.2.
+  allow auto-merge; the others have none, and **the maintainer does not want one (7 December)**.
+  **Decided on 10 December: no auto-merge without a ruleset** (2.T, fix 14). See 0.2.
 - **Squash merges break `.git-blame-ignore-revs`** when a pull request holds a reformatting commit that the
   file names: chromosight's #71 was squash-merged, and the commit it names no longer exists on master.
 - **BiocondaBot's updates change only the version and the checksum.** Bioconda's documentation says so: the
@@ -75,7 +87,9 @@ repository but metacooler, hicstuff, metaTOR, chromokit and `.github`, and Zenod
   hicstuff's next (`python-isal`).
 - **Dependabot raises runtime floors** (X-8, fix 13): metacooler's #38 and #40 (30 November) raised pyfaidx,
   pyyaml and hatchling, with no reason, before 0.5.1. pyyaml 6.0.4 is not on conda-forge, so metacooler's
-  recipe cannot follow its metadata.
+  recipe cannot follow its metadata. **The cause, found on 10 December:** with no `versioning-strategy`,
+  Dependabot raises the floors of a project whose description differs from its summary on PyPI. **Decided:
+  Dependabot keeps the floors** (2.T, fix 13).
 
 **Next,** in this order:
 1. **Bioconda, in bioconda-recipes:** chromosight 1.7.0, whose recipe in the bot's #72903 is to be replaced by
@@ -85,9 +99,12 @@ repository but metacooler, hicstuff, metaTOR, chromokit and `.github`, and Zenod
 2. **Pull requests that wait for a person:** instaGRAAL's #55, an outside contributor's since 27 November,
    and metaTOR's #116. Then Dependabot's: chromokit #3 and #4, hicstuff #144 and #146, instaGRAAL #57,
    chromosight #72, tinyMapper #6 and #9, and chromosomix #192 to #196, majors among them.
-3. **X-8:** chromokit v0.3.1 with the template fixes, then `copier update` in the six repositories. Three
-   decisions come first: § 19's dependency review, Dependabot's `versioning-strategy`, and what the
-   auto-merge workflow does in a repository with no ruleset.
+3. **X-8:** chromokit v0.3.1 is ready on `js/chromokit-v0.3.1`, with the three decisions of 2.T: open its
+   pull request, merge it and tag `v0.3.1`. Before the repositories take it, turn on the dependency graph
+   in metacooler, tinymapper and chromosomix (dependency review answers 403 without it). Until
+   tinymapper, chromosight and instaGRAAL take it, disable their *Dependabot auto-merge* workflow
+   (Actions), which still merges at once. Then `uvx copier update --vcs-ref v0.3.1` in the six
+   repositories. The other template fixes come in v0.3.2.
 4. **The maintainer's settings that are not reported done:** CodeQL default setup and private vulnerability
    reporting (0.2); deleting the Read the Docs projects (1.4); Zenodo (MC-5); deleting the `PYPI_TOKEN`
    secrets that trusted publishing replaces; chromosight's `no-changelog` label and About homepage;
@@ -221,8 +238,13 @@ Each pull request is made in a session of its own, in the same steps. chromosomi
     hicstuff and metaTOR have one ruleset each, with auto-merge allowed and head branches deleted;
     chromokit and `.github` have none; the others were not checked. **Decided on 7 December: the
     repositories without a ruleset stay without.** Dependabot's auto-merge then merges at once, untested
-    (tinyMapper #7): see X-8;
-  - private vulnerability reporting, Dependabot alerts and security updates;
+    (tinyMapper #7). **Decided on 10 December:** no auto-merge without a ruleset (2.T, fix 14). Read on
+    10 December: hicstuff's ruleset requires `Lint` alone, where metacooler's and metaTOR's also require
+    the test legs (and metaTOR's `Build`), so hicstuff's Dependabot pull requests merge once Lint passes;
+  - private vulnerability reporting, Dependabot alerts and security updates. Read on 10 December: the
+    **dependency graph**, which the alerts and the dependency review read, is on in hicstuff, metaTOR,
+    chromosight and instaGRAAL, and **off in metacooler, tinymapper and chromosomix**. hicstuff's
+    Dependabot security updates are off; metaTOR's are on;
   - CodeQL default setup;
   - the Pages source. **Done 7 December:** every site builds from GitHub Actions;
   - the `pypi` environment, and the trusted publishers registered on PyPI. **Done 7 December:** a
@@ -511,10 +533,11 @@ release (Zenodo archives every published release, and its records cannot be dele
 `latest`. `docs/contributing.md` belongs to the repository, so a repository copies the paragraph by hand.
 instaGRAAL used it first, for 0.3.0 (`0.3.0rc1` on PyPI and as images at 18:56 UTC, `0.3.0` at 19:30, 6 December). No other repository is on it. Conventions § 14 does not cover candidates yet.
 
-**Template fixes, found by sessions 5 to 7 and not made** (they were told to list them, not to edit
-chromokit; X-8 makes them). They come from chromosight #71, tinyMapper #5 and #10, instaGRAAL #56 and
-instaGRAAL's #58, and from X-7 in metaTOR. A few were checked in chromokit's `main` (the `-V` in `_LEFT_OUT`,
-`_FIRST_CELL`, no dependency review, the whitespace hooks); the rest are as the sessions describe them.
+**Template fixes, found by sessions 5 to 7** (they were told to list them, not to edit chromokit; X-8
+makes them). 12 to 14 are made in chromokit's `js/chromokit-v0.3.1` (10 December); the others are not.
+They come from chromosight #71, tinyMapper #5 and #10, instaGRAAL's #56 and #58, and from X-7 in
+metaTOR. A few were checked in chromokit's `main` (the `-V` in `_LEFT_OUT`, `_FIRST_CELL`, no dependency
+review, the whitespace hooks); the rest are as the sessions describe them.
 - **Written wrongly, or again after a repository removed it**
   1. `docs/api/<package>.md` is written by every `copier copy` and `update` in a repository whose API pages
      are per module (it is in `_skip_if_exists`, which skips only a file that exists): metaTOR in X-7 and
@@ -548,21 +571,47 @@ instaGRAAL's #58, and from X-7 in metaTOR. A few were checked in chromokit's `ma
 - **The report kit:** `write_mqc` declares only the columns the sample has values in, so a run's file hides
   the columns of the runs beside it (tinymapper declares every column after writing), and it turns every
   value into a number, so a text column such as the mode cannot be in General Statistics.
-- **Decisions, which the sessions raised and did not take**
-  12. **§ 19's dependency review.** No template workflow runs `actions/dependency-review-action`, so no
-      repository has one: chromosomix added it and removed it at the maintainer's request (the dependency
-      graph API answered 403). Add the workflow, or take it out of § 19.
-  13. **Dependabot's `versioning-strategy`.** The template sets none, so a uv update can raise a `>=` floor of
-      `pyproject.toml` (tinyMapper's #7). #10 added `increase-if-necessary` there, and whether uv's updater
-      honours it is unverified (dependabot-core#12162 says it does not). If it does not, `dependabot-automerge.yml`
-      could leave out the pull requests that change `pyproject.toml`. metacooler's #38 and #40 raised the
-      floors of pyfaidx (whose comment still gives 0.7.2.2's reason), pyyaml and hatchling before 0.5.1, and
-      `pyyaml>=6.0.4` is not on conda-forge, so its bioconda recipe cannot follow it (1.1). Restore the floors
-      in metacooler's next release.
-  14. **Auto-merge without a ruleset.** The workflow says `gh pr merge --auto` fails without one, and in
-      tinyMapper it merged at once. **The maintainer wants no ruleset (7 December)**, so "ruleset first" is
-      out. Either the template asks whether the repository has one and ships `dependabot-automerge.yml` only
-      if it does, or the workflow merges after the checks, not with `--auto`.
+- **Decisions, which the sessions raised and the maintainer took on 10 December.** chromokit's
+  `js/chromokit-v0.3.1` makes all three, as v0.3.1. Its template tests pass (`npm run test:template`: 85
+  passed, 2 skipped as before), and so do `npm test` and `npm run check`.
+  12. **§ 19's dependency review: kept, in a commit of its own** (`ed806e4`), which the maintainer can
+      still drop. `dependency-review.yml` runs `actions/dependency-review-action@v5` on each pull request,
+      read-only: it fails when a version that the pull request adds, in `pyproject.toml` or `uv.lock`, has
+      a known vulnerability. It reads the dependency graph, which GitHub gives a public repository for
+      free. chromosomix's 403 on #190 came from its dependency graph, which is off: its dependency page
+      says "The owner of this repository has not enabled the dependency graph". The graph is off in
+      metacooler and tinymapper too (metacooler's compare API answers 403), and on in hicstuff, metaTOR,
+      chromosight and instaGRAAL: hicstuff's compare API returns #146's change to `uv.lock`, although
+      GitHub's list of supported ecosystems names pip and Poetry, not uv. Turn it on (Settings, Advanced
+      Security; the account's own settings can turn it on for all of js2264's repositories) before those
+      three take v0.3.1. chromosomix can then take the workflow back.
+  13. **Dependabot keeps the floors: `versioning-strategy: increase-if-necessary`** on uv (`f1a5f13`), as
+      tinymapper's #10 already has. The lock moves, and a requirement changes only when a release falls
+      outside it. Checked on 10 December:
+      - **uv honours it.** dependabot-core's uv update checker inherits Python's, and Python's
+        requirements updater leaves a requirement that allows the new release under
+        `bump_versions_if_necessary`. GitHub's documentation lists uv among the ecosystems that take
+        `versioning-strategy`. dependabot-core#12162 asked for it and was closed on 13 February 2026, its
+        maintainers saying uv supports every strategy.
+      - **Why floors rose.** With no strategy, the updater takes a project for a library, and widens (which
+        leaves a floor alone), only when the `description` of `pyproject.toml` equals the summary of the
+        latest release on PyPI. Otherwise it takes it for an application, and raises the floor of every
+        dependency it updates. metacooler's #38 and #40 came on 30 November, when PyPI's latest was 0.4.0,
+        whose summary begins "metacooler: ", and tinymapper's #7 on 6 December, when 0.14.25's summary
+        read "HiC" and its description "Hi-C". The six descriptions match PyPI today, so the default would
+        keep the floors only until a description changes ahead of its release.
+      - **Still to do:** metacooler's floors of pyfaidx (whose comment still gives 0.7.2.2's reason), pyyaml
+        and hatchling are the raised ones in 0.7.0 too, and `pyyaml>=6.0.4` is not on conda-forge, so its
+        bioconda recipe cannot follow it (1.1). Restore them in its next release.
+  14. **No auto-merge without a ruleset** (`f1a5f13`). gh merges at once a pull request that nothing blocks,
+      `--auto` or not: it asks GitHub for auto-merge only when the merge state is not `CLEAN`, `HAS_HOOKS` or
+      `UNSTABLE` (cli/cli, `pkg/cmd/pr/merge/merge.go`). So turning off "Allow auto-merge" in a
+      repository's settings does not stop it, and the workflow's comment said the opposite. The step now
+      asks the rules API (`repos/{repo}/rules/branches/{base}`) for a `required_status_checks` rule, and
+      turns auto-merge on only then; otherwise the pull request waits for a review, and a failed call
+      merges nothing. On 10 December the API's answer gives a merge in metacooler, hicstuff and metaTOR,
+      and none where no ruleset is (chromokit's answer is empty; instaGRAAL, chromosight and tinymapper
+      have none). The template's tests run the step against the API's answers.
 
 The deprecation warnings of Hugo 0.158.0 (`languageCode`) stay until the theme's `min_version` moves.
 
@@ -912,11 +961,16 @@ application's version. Its install lines need `BiocManager::repositories()`.
   `docs/contributing.md` loses a line about the pin in metaTOR and says why CI does not run on the tag in
   metacooler. A Dependabot bump of ruff has not come since, so the first one will show that Lint passes
   without a second edit.
-- [ ] **X-8 chromokit v0.3.1: the template fixes of 2.T,** then `uvx copier update --vcs-ref v0.3.1` in the
-  repositories that use the template (metacooler, hicstuff, metaTOR, instaGRAAL, chromosight, tinymapper). M, no.
-  Three of the fixes are decisions first: § 19's dependency review (add the workflow, or drop it from § 19),
-  Dependabot's `versioning-strategy` (unverified for uv), and what the auto-merge workflow does without a
-  ruleset. Conventions § 14 also needs a paragraph on release candidates.
+- [ ] **X-8 chromokit v0.3.1, then v0.3.2: the template fixes of 2.T,** each followed by `uvx copier
+  update` in the repositories that use the template (metacooler, hicstuff, metaTOR, instaGRAAL, chromosight,
+  tinymapper). M, no.
+  - **v0.3.1 is ready** on chromokit's `js/chromokit-v0.3.1` (10 December; no pull request yet): the
+    decisions 12 to 14. Before a repository takes it, its dependency graph must be on (metacooler,
+    tinymapper, chromosomix). Until tinymapper, chromosight and instaGRAAL take it, their *Dependabot
+    auto-merge* workflow is to be disabled in Actions. A repository on v0.2.2 also takes v0.3.0's
+    release candidates with it.
+  - **v0.3.2:** fixes 1 to 11 and the report kit's. Conventions § 14 also needs a paragraph on release
+    candidates.
 - [ ] **X-4 An end-to-end toy dataset.** L, no. Reads, run through hicstuff, then metaTOR, then
   chromosomix's fixtures. Stored as a release asset, and run weekly.
 - [ ] **X-5 Versioned documentation for the zensical sites.** L, no. A copy per release, `/dev/` and
@@ -1043,8 +1097,8 @@ Each of R-2 to R-6, and R-8, also brings:
 
 | Repository | Next release | What users may notice from this plan |
 |---|---|---|
-| chromokit | 0.3.0, released; then 0.3.1 (X-8) | the report kit and the copier template; a repository sees nothing until it syncs or applies them |
-| metacooler | 0.5.0, released (then 0.5.1 and 0.6.0) | the `docs` extra removed; a report |
+| chromokit | 0.3.0, released; 0.3.1 ready on a branch (X-8: Dependabot and the dependency review), then 0.3.2 (the other template fixes) | the report kit and the copier template; a repository sees nothing until it syncs or applies them |
+| metacooler | 0.5.0, released (then 0.5.1, 0.6.0 and 0.7.0) | the `docs` extra removed; a report |
 | hicstuff | 4.1.0, released; `master` holds 5.0.0's breaking changes (#148, outside this plan) | a report; the `dev` and `docs` extras removed; new dependency floors; release notes on GitHub; the image built from the wheel, same tags |
 | metaTOR | 2.0.0, not for now (`master` holds it) | 2.0's own changes, plus: the license declared as `GPL-3.0-or-later`; the `docs` extra removed; image tags `X.Y.Z` added; Python ≥ 3.11 and NumPy ≥ 2; instaGRAAL installed with it (#113) |
 | instaGRAAL | 0.3.0, released (0.3.0rc1 first) | the breaking changes of #49 and #53 (in its changelog), and #54's documentation move and removed `docs` extra; from this plan: the `test` and `dev` extras removed, dependency floors, the Python cap lifted (3.10 to 3.14), the log moved and written by `instagraal-endtoend` only, a report, images without the dev tools |
@@ -1056,7 +1110,7 @@ With one pull request per repository, each repository's logs and report ship in 
 
 The order of releases:
 - chromokit releases first, with the kit and the template (done: v0.2.0, v0.2.1, v0.2.2, v0.3.0).
-- metacooler releases next (done: 0.5.0, 0.5.1, 0.6.0).
+- metacooler releases next (done: 0.5.0, 0.5.1, 0.6.0, 0.7.0).
 - hicstuff and metaTOR follow (hicstuff 4.1.0 done; metaTOR 2.0.0 not cut, and not for now).
 - instaGRAAL, chromosight, tinymapper and chromosomix do not depend on the others (done: chromosight 1.7.0,
   tinymapper 0.15.0 and 0.15.1, chromosomix 0.22.0, instaGRAAL 0.3.0). metaTOR 2.0.0 depends on instaGRAAL
