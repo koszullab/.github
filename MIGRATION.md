@@ -573,7 +573,8 @@ review, the whitespace hooks); the rest are as the sessions describe them.
   value into a number, so a text column such as the mode cannot be in General Statistics.
 - **Decisions, which the sessions raised and the maintainer took on 10 December.** chromokit's
   `js/chromokit-v0.3.1` makes all three, as v0.3.1. Its template tests pass (`npm run test:template`: 85
-  passed, 2 skipped as before), and so do `npm test` and `npm run check`.
+  passed; 2 skipped by the test itself, for the click sample's reference), and so do `npm test` and
+  `npm run check`.
   12. **§ 19's dependency review: kept, in a commit of its own** (`ed806e4`), which the maintainer can
       still drop. `dependency-review.yml` runs `actions/dependency-review-action@v5` on each pull request,
       read-only: it fails when a version that the pull request adds, in `pyproject.toml` or `uv.lock`, has
