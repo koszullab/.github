@@ -98,7 +98,7 @@ requires-python = ">=3.10"            # § 3
 license = "<SPDX expression>"         # and no "License ::" classifier beside it
 license-files = ["LICENSE"]
 authors = [{ name = "…", email = "…" }]
-maintainers = [{ name = "…", email = "…" }]
+maintainers = [{ name = "…", email = "…" }]   # only where they are not the authors
 keywords = ["hi-c", "…"]
 classifiers = [
     "Development Status :: …",
@@ -236,8 +236,12 @@ exclude = ["/.github", "/uv.lock", "/.pre-commit-config.yaml", "/Makefile",
     - repo: https://github.com/pre-commit/pre-commit-hooks
       rev: v6.0.0
       hooks:
+        # what is kept byte for byte, whose lines may end with a tab or a space:
+        # the test data's folder, and any other the repository names
         - id: trailing-whitespace
+          exclude: ^tests/data/
         - id: end-of-file-fixer
+          exclude: ^tests/data/
         - id: check-yaml
         - id: check-toml
         - id: check-json
@@ -281,10 +285,11 @@ References: metaTOR's `ci.yml` (lint, test), metacooler's `dependency-bounds` jo
 | Job | What it does |
 |---|---|
 | `lint` | `uv lock --check`; `uv run --locked ruff check .`; `uv run --locked ruff format --check .`; ty (§ 5); zizmor on the workflows |
-| `test` | `uv sync --locked`; `<command> --version`; pytest. Every supported Python on `ubuntu-latest`, and the newest on `macos-latest`. The next Python is allowed to fail (`continue-on-error`), building from source what has no wheel yet. Coverage is uploaded from one leg only: the newest Python, on Linux |
+| `test` | `uv sync --locked`; `<command> --version`; pytest. Every supported Python on `ubuntu-latest`, and the newest on `macos-latest`. The next Python is allowed to fail (`continue-on-error`), building from source what has no wheel yet. Coverage is uploaded from one leg only: the newest Python, on Linux, where MultiQC also reads the test data's reports (§ 12) |
 | `bounds` | Ignores `uv.lock` and re-resolves twice: `UV_RESOLUTION=lowest-direct` on the oldest supported Python, then `highest` on the newest. Then `uv sync` and `pytest --no-cov`. Every uv command of the job sees `UV_RESOLUTION` (metacooler's comment explains why) |
 | `install` | Builds the wheel and installs it in a fresh environment, as a user would, then runs `<command> --version`, `--help` and a short real run. A package that needs nothing outside PyPI runs it with an empty `PATH`. Runs on Linux (x86-64, arm64) and macOS (arm64, x86-64), on the oldest and newest Python |
 | `wheels` | Only for packages with compiled dependencies. On each platform and Python, checks that every version pip would pick has a wheel |
+| `integration` | Only where tests need programs that pip cannot install. micromamba, fetched from conda-forge and checked against its sha256, creates the conda environment of a lock file; the checkout is installed in it, and the tests that need those programs run there (tinymapper's) |
 
 `changelog.yml` (§ 9) runs on pull requests, including when a label changes. `docs.yml` is described in
 § 8, `release.yml` in § 14.
@@ -317,10 +322,14 @@ References: hicstuff's and metaTOR's `.github/dependabot.yml` and `dependabot-au
 identical.
 
 - **`uv`, weekly.** Minor and patch updates are grouped into one pull request, which merges itself once
-  the required checks pass. Major updates come one per pull request, for review.
+  the checks that a ruleset requires pass (§ 16). Without such a ruleset, `gh pr merge --auto` would merge
+  it at once, before CI, so it waits for a review. Major updates come one per pull request, for review.
+- **The floors stay:** `versioning-strategy: increase-if-necessary`. The lock moves, and a requirement
+  changes only when a release falls outside it. (Dependabot's default raises the floors whenever the
+  description in `pyproject.toml` differs from the summary on PyPI.)
 - **`github-actions`, weekly**, grouped into one pull request.
 - **`docker`, weekly**, where a Dockerfile exists.
-- **Dependabot alerts and security updates** are on.
+- **Dependabot alerts and security updates** are on, and so is the dependency graph they read (§ 19).
 - **The weekly `bounds` run is the early warning** for upstream releases that land between two lock
   updates.
 
@@ -346,7 +355,8 @@ References: metaTOR's and instaGRAAL's `docs/` and `zensical.toml`; instaGRAAL's
     `showcase.md` and `troubleshooting.md`.
   - An existing page keeps its file name, and so its URL: metacooler's `format.md` stays as it is.
 - **The Python API pages** are mkdocstrings directives (`::: package.module`), with the options
-  metaTOR's `zensical.toml` sets.
+  metaTOR's `zensical.toml` sets: one page for the package, `api/<package>.md`, or one per module
+  (metaTOR, instaGRAAL).
 - **The CLI reference, `docs/cli.md`, is written by hand.**
   - It has one `` ### `command` { #command } `` section per command, with a table whose first column
     lists each option.
@@ -530,6 +540,9 @@ Every tool has **one command that writes the report of one run, for one sample**
     sample. Each column has its own `pconfig` (title, description, format, minimum and maximum), as
     metaTOR's `MQC_COLUMNS` does. A file that lists several sections stops MultiQC's custom content
     altogether.
+  - **Every sample's file declares every column,** whether the sample fills it or not: MultiQC takes
+    the columns of an id from one of its files, so a file without a column would hide it for every
+    sample. A missing value leaves the sample's row only. A column may hold text, such as a run's mode.
   - **`data` is keyed by the sample.** Every sample's file carries the same `id`, and MultiQC merges them
     into one table.
   - **The tools a run calls,** where MultiQC has a module for them (samtools, bowtie2, STAR, MACS,
@@ -544,7 +557,9 @@ Every tool has **one command that writes the report of one run, for one sample**
 - **Tests:**
   - the test data's report is checked: `report.txt` compared, and `read_txt` reading back what
     `write_txt` wrote;
-  - CI runs MultiQC on it (`uvx multiqc`), and fails when its section is missing or a module breaks.
+  - CI runs MultiQC on the reports of runs of the test data (`uvx multiqc --strict`), and fails when a
+    module breaks or a sample's row has none of the tool's columns: the template's step
+    (`multiqc_run`), or the repository's own.
 - **Documentation:** `formats.md` documents every key of `report.txt`, its unit and its MultiQC column,
   as metaTOR's section "The report of a run" does.
 
@@ -595,11 +610,20 @@ Reference: metaTOR's `release.yml`.
   ```toml
   [tool.bumpversion]
   current_version = "X.Y.Z"
+  # X.Y.Z, or X.Y.ZrcN for a release candidate (PEP 440)
+  parse = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)(?:(?P<pre_l>rc)(?P<pre_n>\\d+))?"
+  serialize = ["{major}.{minor}.{patch}{pre_l}{pre_n}", "{major}.{minor}.{patch}"]
   commit = true
   tag = true
   tag_name = "v{new_version}"
   message = "chore(release): v{new_version}"
   allow_dirty = false
+
+  # A release's pre_l is final, which its version does not show
+  [tool.bumpversion.parts.pre_l]
+  values = ["rc", "final"]
+  optional_value = "final"
+  first_value = "final"
 
   # The package's own entries: the name anchors the search, keeping it off
   # current_version above and off the other packages of uv.lock (hicstuff's).
@@ -618,10 +642,14 @@ Reference: metaTOR's `release.yml`.
   search = 'release = "{current_version}"'
   replace = 'release = "{new_version}"'
 
+  # A candidate leaves the Unreleased entries to its release: the search then wants pre_n NUL
+  # characters before the heading, which no changelog has, and finding nothing is no error.
   [[tool.bumpversion.files]]
   filename = "docs/changelog.md"
-  search = "## Unreleased"
+  regex = true
+  search = "\\x00{{{new_pre_n}}}## Unreleased"
   replace = "## Unreleased\n\n## [{new_version}] - {now:%Y-%m-%d}"
+  ignore_missing_version = true
 
   [[tool.bumpversion.files]]
   filename = "CITATION.cff"
@@ -631,6 +659,24 @@ Reference: metaTOR's `release.yml`.
 
   - `date-released` in `CITATION.cff` gets one more entry, with `regex = true`.
   - metaTOR and metacooler bump their version module instead of the first two entries.
+- **Release candidates,** when a release needs trying before it is one: `X.Y.ZrcN` (PEP 440), from the
+  same up-to-date default branch with green CI.
+
+  ```bash
+  uv run bump-my-version bump --new-version X.Y.Zrc1   # the first candidate of X.Y.Z
+  uv run bump-my-version bump pre_n                    # the next one: X.Y.Zrc2
+  uv run bump-my-version bump pre_l                    # the release itself: X.Y.Z
+  git push --follow-tags                               # after each
+  ```
+
+  - A candidate's entries stay under `## Unreleased`, which its release then dates, and the release
+    workflow's changelog check reads `## Unreleased` for it.
+  - It goes to PyPI, where pip and uv install it only when asked (`pip install --pre`, or `==X.Y.Zrc1`).
+  - It gets **no GitHub release**: Zenodo archives every published release, pre-releases included, and
+    its records cannot be deleted.
+  - Its image is tagged with its version, never `latest` (§ 15).
+  - `bump pre_n` goes from one candidate to the next, never from a release: a candidate starts with
+    `--new-version`. instaGRAAL's 0.3.0 was the first (`0.3.0rc1`, 6 December 2026).
 - **`release.yml`** runs on a `v*` tag. It can also be run by hand on an existing tag, to rebuild without
   publishing again.
   1. **No CI run.** A release is cut from an up-to-date default branch with green CI, and the tagged tree
@@ -643,13 +689,14 @@ Reference: metaTOR's `release.yml`.
      - the tag is `v` followed by the built wheel's version, the `Version:` of its `METADATA`, which holds
        wherever a repository writes the version;
      - the changelog has a non-empty section for the version;
-     - install the wheel in a clean environment, then run `<command> --version` and `--help`.
+     - install the wheel in a clean environment, then run `<command> --version`, and `--help` of every
+       console script the wheel declares.
   3. **Publish** to PyPI by trusted publishing (`pypa/gh-action-pypi-publish`, environment `pypi`).
      - No token is stored, and the action uploads attestations.
      - This job stays in each repository's own workflow: PyPI's trusted publishing has not accepted a
        reusable workflow as the publisher.
   4. **GitHub release:** named `vX.Y.Z`, its body the changelog section, with the sdist and the wheel
-     attached.
+     attached. A release candidate gets none.
   5. **Container** (§ 15): built from the published wheel, tested, then pushed.
 - **Zenodo:** its GitHub integration archives each release and gives it a DOI, reading `CITATION.cff`.
   The README badge shows the concept DOI.
@@ -665,7 +712,9 @@ instaGRAAL's `docker.yml` for images in several variants.
   aligners, instaGRAAL's CUDA, tinymapper's aligners and peak callers. Every other package's container
   is the BioContainers image that bioconda builds.
 - **The base image is pinned to a version** (`ghcr.io/mamba-org/micromamba:X.Y.Z`,
-  `nvidia/cuda:X.Y.Z-…`), and Dependabot updates it.
+  `nvidia/cuda:X.Y.Z-…`), and Dependabot updates it. Dependabot reads only a `FROM` that names the
+  image: the bases of an image in variants (`ARG BASE`, then `FROM ${BASE}`, as instaGRAAL's) are bumped
+  by hand, in the Dockerfile and in the workflow's matrix.
 - **The image is built from the released wheel**, not from the checkout. `.dockerignore` is an
   allowlist: `*`, then `!dist/*.whl` and the environment file.
 - **Tags come from `docker/metadata-action`:**
@@ -673,6 +722,8 @@ instaGRAAL's `docker.yml` for images in several variants.
   - variants by suffix (`X.Y.Z-cuda11.8.0`, `latest-cuda11.8.0`), with `latest` given to the variant
     that runs most widely (instaGRAAL: CUDA 11.8.0);
   - a tag scheme that is already published goes on being published beside these (metaTOR's `vX.Y.Z`);
+  - a release candidate's image gets its version's tags (`X.Y.ZrcN`, with a variant's suffix), never
+    `latest` (§ 14);
   - the action's OCI labels, never a hand-written `LABEL Version=`.
 - **Tested before pushing:** `docker run --rm <image> <command> --version`.
 - **Platforms:** linux/amd64, and linux/arm64 wherever the base image has it.
@@ -700,7 +751,8 @@ instaGRAAL's `docker.yml` for images in several variants.
   - tests, covering at least 80 % of the changed lines;
   - `docs/cli.md`, for any command-line change;
   - the bioconda recipe, for any change to runtime dependencies.
-- **A ruleset protects the default branch:**
+- **A ruleset protects the default branch,** where the repository has one. Without one, nothing merges
+  by itself (§ 7). The ruleset:
   - a pull request is required;
   - `lint`, the stable legs of `test` and the docs build are required checks;
   - force pushes are blocked;
@@ -752,7 +804,9 @@ instaGRAAL's `docker.yml` for images in several variants.
 
 - **CodeQL default setup**, for Python, for JavaScript/TypeScript where the repository has any, and for
   GitHub Actions.
-- **`actions/dependency-review-action`** on pull requests.
+- **`actions/dependency-review-action`** on pull requests (`dependency-review.yml`). It reads the
+  **dependency graph**, which is on (Settings, Advanced Security): where it is off, GitHub's API answers
+  403 and the check fails.
 - **Private vulnerability reporting** is on, and the security policy (§ 17) points to it.
 - **Secrets:**
   - no PyPI token anywhere (trusted publishing);
