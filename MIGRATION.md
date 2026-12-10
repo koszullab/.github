@@ -49,7 +49,7 @@ repository but metacooler, hicstuff, metaTOR, chromokit and `.github`, and Zenod
 | Step | State |
 |---|---|
 | `.github` repositories (0.1) | Done |
-| chromokit: the report kit (R-0) and the template (2.T) | v0.2.0 and v0.2.1 (26 November), v0.2.2 (5 December) and **v0.3.0** (6 December, #6: release candidates, `X.Y.ZrcN`). The fixes that sessions 5 to 7 found in the template are not in v0.3.0; **v0.3.1 makes them all, on a branch** (10 December, below; 2.T, X-8). Nothing on `main` since v0.3.0; Dependabot's #3 and #4 (lucide-static, simple-icons) are open |
+| chromokit: the report kit (R-0) and the template (2.T) | v0.2.0 and v0.2.1 (26 November), v0.2.2 (5 December) and **v0.3.0** (6 December, #6: release candidates, `X.Y.ZrcN`). The fixes that sessions 5 to 7 found in the template are not in v0.3.0; **v0.3.1 makes them all, in pull request #7** (10 December, below; 2.T, X-8). Nothing on `main` since v0.3.0; Dependabot's #3 and #4 (lucide-static, simple-icons) are open |
 | metacooler (MC-1 to MC-6, R-1, R-4, X-1, X-7) | Done and released: 0.5.0, 0.5.1 and **0.6.0** (6 December, #45: dendrograms), on PyPI and GitHub. X-7 merged (#44). Since 0.6.0, README tweaks only. **Bioconda has 0.5.1:** BiocondaBot's update to 0.6.0 (bioconda-recipes#72901) builds as it is, and B.6's recipe also aligns two floors. Its `pyyaml>=6.0.4` cannot be followed: conda-forge has 6.0.3 (X-8, fix 13). Open: MC-5's Zenodo step |
 | hicstuff (HS-1 to HS-6, R-1, R-3, X-2, X-7) | Done. 4.1.0 is on PyPI, ghcr.io and bioconda. **#148 merged on 8 December**, outside this plan: `pipeline` and `cutsite` infer the enzymes without `-e` (breaking), `hicstuff enzyme`, `cutsite -m single`, `cutsite` 60 times faster, and a new dependency, `isal>=1.5.1`; a map stores its enzymes in its metadata, which metaTOR's #116 reads. **Unreleased:** its changelog has *Breaking changes*, so the next release is 5.0.0, and its bioconda recipe must add `python-isal >=1.5.1`, which the bot's update will not. Dependabot's #144 and #146 are open; the head's checks are green |
 | metaTOR (MT-1 to MT-5, R-1, R-2, X-2, X-7) | #106, #108, #110 and X-7 (#111) merged; #112 on 6 December (the dendrograms are stored, `metator scaffold` runs instaGRAAL's refine); on 7 December **#113** (breaking: Python ≥ 3.11, NumPy ≥ 2, pandas ≥ 2.2.2, SciPy ≥ 1.13; `instagraal>=0.3.0` is a dependency, no longer the `scaffold` extra, and `pipeline` scaffolds by default; the lock takes filelock 4.3.3, which fixes the Dependabot alert), **#114** (an end-to-end CI job; the docs make the map with `hicstuff -m cutsite -a bwa`, from PyPI alone), **#115** (the report shows the dendrograms and the scaffolds) and 17179b2 (the documentation's URL is `/metaTOR/`: `/metator/`, the `docs_url` of `.copier-answers.yml`, is a 404; 2.T, fix 2). **#116 is open:** a run takes the enzymes from the map's metadata, which hicstuff writes since #148. The head's checks are green. **2.0.0 is not cut, at the maintainer's wish** (the latest tag, and PyPI, are at 1.4.0; `## Unreleased` holds 2.0's changelog). **Decided: the single commands keep their log files** (R-1). Open: MT-7, which waits for 2.0.0 and for an instaGRAAL recipe |
@@ -71,7 +71,7 @@ hicstuff, metaTOR and chromokit):
   `main`.
 - **X-8's three decisions are taken** (2.T, 12 to 14), **and v0.3.1 holds every template fix of 2.T.**
   chromokit's branch `js/chromokit-v0.3.1` makes the decisions (f1a5f13, ed806e4), then fixes 1 to 11 and
-  the report kit's (9021a59), which were to be v0.3.2: there is no v0.3.2. No pull request is open for it.
+  the report kit's (9021a59), which were to be v0.3.2: there is no v0.3.2. Its pull request is chromokit #7.
   The maintainer turned the dependency graph on in tinyMapper, chromosomix and metacooler, and disabled
   the *Dependabot auto-merge* workflow (Actions) in tinyMapper, chromosight and instaGRAAL.
 - **Merged on 10 December:** hicstuff #150 (the contigs' sequences stored in metacool maps) and metaTOR
@@ -104,10 +104,10 @@ hicstuff, metaTOR and chromokit):
 2. **Pull requests that wait for a person:** instaGRAAL's #55, an outside contributor's since 27 November,
    and metaTOR's #116. Then Dependabot's: chromokit #3 and #4, hicstuff #144 and #146, instaGRAAL #57,
    chromosight #72, tinyMapper #6 and #9, and chromosomix #192 to #196, majors among them.
-3. **X-8:** chromokit v0.3.1 is ready on `js/chromokit-v0.3.1`, with every template fix of 2.T: open its
-   pull request, merge it and tag `v0.3.1`. The dependency graphs are on and the three auto-merge
-   workflows disabled (10 December). Then update the six repositories with X-8's commands, sync their
-   kits, and re-enable the *Dependabot auto-merge* workflow of tinymapper, chromosight and instaGRAAL.
+3. **X-8:** chromokit v0.3.1, with every template fix of 2.T, is in pull request chromokit #7: merge it
+   and tag `v0.3.1`. The dependency graphs are on and the three auto-merge workflows disabled
+   (10 December). Then update the six repositories with X-8's commands, sync their kits, and re-enable
+   the *Dependabot auto-merge* workflow of tinymapper, chromosight and instaGRAAL.
 4. **The maintainer's settings that are not reported done:** CodeQL default setup and private vulnerability
    reporting (0.2); deleting the Read the Docs projects (1.4); Zenodo (MC-5); deleting the `PYPI_TOKEN`
    secrets that trusted publishing replaces; chromosight's `no-changelog` label and About homepage;
@@ -991,7 +991,7 @@ application's version. Its install lines need `BiocManager::repositories()`.
   without a second edit.
 - [ ] **X-8 chromokit v0.3.1: the template fixes of 2.T,** then `uvx copier update` in the repositories
   that use the template (metacooler, hicstuff, metaTOR, instaGRAAL, chromosight, tinymapper). M, no.
-  - **v0.3.1 is ready** on chromokit's `js/chromokit-v0.3.1` (10 December; no pull request yet): the
+  - **v0.3.1 is ready** on chromokit's `js/chromokit-v0.3.1` (10 December; pull request #7): the
     decisions 12 to 14 (f1a5f13, ed806e4), and fixes 1 to 11 and the report kit's (9021a59), which were to
     be v0.3.2. There is no v0.3.2, and Conventions § 14 has its paragraph on release candidates. The new
     `tests/test_docs.py` passes in the six repositories as they are, and so do their report tests with
@@ -1178,7 +1178,7 @@ Each of R-2 to R-6, and R-8, also brings:
 
 | Repository | Next release | What users may notice from this plan |
 |---|---|---|
-| chromokit | 0.3.0, released; 0.3.1 ready on a branch (X-8: every template fix of 2.T, the report kit's included) | the report kit and the copier template; a repository sees nothing until it syncs or applies them |
+| chromokit | 0.3.0, released; 0.3.1 in pull request #7 (X-8: every template fix of 2.T, the report kit's included) | the report kit and the copier template; a repository sees nothing until it syncs or applies them |
 | metacooler | 0.5.0, released (then 0.5.1, 0.6.0 and 0.7.0) | the `docs` extra removed; a report |
 | hicstuff | 4.1.0, released; `master` holds 5.0.0's breaking changes (#148, outside this plan) | a report; the `dev` and `docs` extras removed; new dependency floors; release notes on GitHub; the image built from the wheel, same tags |
 | metaTOR | 2.0.0, not for now (`master` holds it) | 2.0's own changes, plus: the license declared as `GPL-3.0-or-later`; the `docs` extra removed; image tags `X.Y.Z` added; Python ≥ 3.11 and NumPy ≥ 2; instaGRAAL installed with it (#113) |
